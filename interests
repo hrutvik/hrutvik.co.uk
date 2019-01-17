@@ -1,0 +1,29 @@
+<p>
+  I am currently involved in an effort to improve the "<b>monadic translator</b>" in CakeML, with
+  <a href="https://www.chalmers.se/en/staff/Pages/oskar-abrahamsson.aspx">Oskar Abrahamsson</a>
+  and other CakeML developers. This machinery allows translation of pure functions written in 
+  the higher-order logic of HOL into stateful CakeML, using a state-and-exception monad.
+  Each translation is proof-producing: a theorem is generated which states that the generated
+  CakeML code has the same behaviour as the HOL function.
+  This is a key part of bootstrapping the compiler, and allows for more efficient
+  (but still verified) compiler code.
+</p>
+
+<p>
+  I am also beginning to explore "<b>logical relations</b>": families of relations between terms of a programming language, 
+  indexed by types. These could be used to develop a notion of program equivalence within CakeML.
+  I am involved in a reading group aiming to explore these, and we will be looking at the 
+  <a href="https://iris-project.org/">IRIS project</a> soon.
+</p>
+
+<p>
+  Another area of interest is "<b>characteristic formulae</b>", which are separation logic formulae
+  encapsulating the behaviour of a program. There is a 
+  <a href="https://cakeml.org/esop17.pdf">characteristic formulae framework for CakeML</a>, 
+  but this could be used/developed further to aid my exploration of program equivalence
+  in CakeML.
+</p>
+
+<p>
+  Lastly, I am involved in a category theory reading group for interest!
+</p>

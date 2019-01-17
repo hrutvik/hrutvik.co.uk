@@ -1,0 +1,30 @@
+<p>
+  My PhD is on "<b>Building Verified Applications in CakeML</b>", supervised by 
+  <a href="https://www.cs.kent.ac.uk/people/staff/sao/">Scott Owens</a>.
+</p>
+
+<p>
+  <a href="https://cakeml.org">CakeML</a> is an open-source, functional programming language,
+  verified compiler, and proof ecosystem. The CakeML language is ML-like, and the semantics and
+  compiler algorithm are specified using the interactive theorem-prover 
+  <a href="https://hol-theorem-prover.org">HOL</a>. The compiler has been proven to preserve
+  code semantics end-to-end (from source code to machine code), and can bootstrap itself. 
+</p>
+
+<h3>My work</h3>
+  <p>
+    My work is focused on techniques for formally verifying applications written in CakeML - 
+    enabling specification and verification of their behaviour. My current aim is to work on 
+    the problem of <b>program equivalence</b> in CakeML. The (eventual) use case is as follows:
+      <ol>
+        <li> Replace existing <i>safe</i> CakeML library code (e.g. array sorting) with potentially
+              <i>unsafe</i> code (e.g. turn off array bounds checking). </li>
+        <li> Prove program equivalence of the <i>safe</i> and <i>unsafe</i> code, using my work. </li>
+        <li> <b>Result</b>: unsafe, optimised code in a safe, end-to-end verified compiler! </li>
+      </ol>
+  </p>
+
+  <p>
+    I am currently reading into logical relations and separation logic (see below) - I hope to
+    apply these to program equivalence in CakeML.
+  </p>
