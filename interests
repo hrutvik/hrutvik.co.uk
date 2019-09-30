@@ -1,29 +1,94 @@
-<p>
-  I am currently involved in an effort to improve the "<b>monadic translator</b>" in CakeML, with
-  <a href="https://www.chalmers.se/en/staff/Pages/oskar-abrahamsson.aspx">Oskar Abrahamsson</a>
-  and other CakeML developers. This machinery allows translation of pure functions written in 
-  the higher-order logic of HOL into stateful CakeML, using a state-and-exception monad.
-  Each translation is proof-producing: a theorem is generated which states that the generated
-  CakeML code has the same behaviour as the HOL function.
-  This is a key part of bootstrapping the compiler, and allows for more efficient
-  (but still verified) compiler code.
-</p>
 
-<p>
-  I am also beginning to explore "<b>logical relations</b>": families of relations between terms of a programming language, 
-  indexed by types. These could be used to develop a notion of program equivalence within CakeML.
-  I am involved in a reading group aiming to explore these, and we will be looking at the 
-  <a href="https://iris-project.org/">IRIS project</a> soon.
-</p>
+<h3>Current work - a logical relation for CakeML</h3>
+  <p>
+    I am currently working towards <b>a unary, step-indexed logical relation for CakeML</b>, aiming to give a semantic notion to CakeML types.
+    Logical relations are families of relations on program terms, often indexed by types.
+  </p>
+  
+  <p>
+    The CakeML compiler correctness theorem assumes that the input program has a non-failing semantics - this is standard in an optimising compiler as it allows for greater optimisation.
+    Currently, this condition is enforced by a type safety theory and a sound/complete type inferencer:
+    typeable programs do not fail, and a type is inferred if and only if a program is typeable.
+    However, syntactic typing can be too strong a restriction - there are non-failing programs which are not typeable, and we would like to compile these with all the guarantees that CakeML provides.
+    In particular, fast imperative code often operates outside of these restrictions.
+  </p>
 
-<p>
-  Another area of interest is "<b>characteristic formulae</b>", which are separation logic formulae
-  encapsulating the behaviour of a program. There is a 
-  <a href="https://cakeml.org/esop17.pdf">characteristic formulae framework for CakeML</a>, 
-  but this could be used/developed further to aid my exploration of program equivalence
-  in CakeML.
-</p>
+  <p>
+    <b>We aim to create a logical relation which will reason about when programs can safely be considered to have a certain type.</b>
+    This notion of types must be compatible with each syntactic type rule, allowing composition of typeable and untypeable code without any added effort.
+    We would also like to integrate this with the existing 
+    <a href="https://cakeml.org/esop17.pdf"><b>characteristic formulae</b> framework for CakeML</a> 
+    to some extent.
+  These are separation logic formulae encapsulating the behaviour of a program - we would like to be able to transfer proofs from this separation logic framework to our logical relation framework in a general way.
+  </p>
 
-<p>
-  Lastly, I am involved in a category theory reading group for interest!
-</p>
+  <p>
+    Our intended use cases are:
+
+    <ul>
+      <li><b>Adding unsafe features to CakeML.</b>
+        <p>Provided any unsafe features are proven to be safely encapsulated via the logical relation, this could allow for more performant code (see above).</p>
+      </li>
+      
+      <li><b>Reasoning about module boundaries and data encapsulation.</b>
+        <p>
+          We hope to be able to reason about data hidden by module boundaries, and prove that data invariants are preserved.
+        </p>
+        <p>
+          An example use case is Candle, the CakeML version of a HOL kernel.
+          In the LCF tradition, HOL (and therefore Candle) uses a core trusted kernel which defines a theorem type and implements primitive inference rules.
+          This module hides the theorem type, relying on the strong typing of ML (CakeML) to ensure that only it can construct theorems, and so ensure that all theorems are correctly formed from the primitive inference rules.
+          In order to prove that all theorems derived by Candle are sound with respect to its logical axioms, we must show that the theorem datatype is correctly hidden by the kernel module.
+        </p>
+      </li>
+
+      <li><b>Compiling languages with stronger type systems to CakeML.</b>
+        <p>
+          We would like to be able to compile languages with dependent types, type classes, and so on into CakeML, while preserving our ability to reason about their safety.
+        </p><p>
+          For example, the Coq theorem-prover can (unsafely) extract code to OCaml.
+          As OCaml has a weaker type system than the logic of Coq, the extractor must insert unsafe casts in the OCaml code.
+          This is considered "safe" because the extracted code type-checks in Coq, and so should not fail in OCaml.
+          However, we are interested by the possibility of extracting to CakeML, and using our logical relation to reason about safety at the CakeML level.
+        </p>
+      </li>
+    </ul>
+  </p>
+
+<br>
+
+<h3>Previous work - translation from higher-order logic to stateful CakeML</h3>
+  <p>
+    This work was submitted to the Journal of Automated Reasoning (JAR), and is currently under review.
+  </p>
+
+  <p>
+    I was previously involved in an effort to improve the
+    <a href="https://cakeml.org/ijcar18.pdf"><b>monadic translator</b></a>
+    in CakeML, with
+    <a href="https://www.chalmers.se/en/staff/Pages/oskar-abrahamsson.aspx">Oskar Abrahamsson</a>
+    and other CakeML developers. This machinery allows translation of pure functions written in 
+    the higher-order logic of HOL into stateful CakeML, using a state-and-exception monad.
+    Each translation is proof-producing: a theorem is generated which states that the generated
+    CakeML code has the same behaviour as the HOL function.
+    This is a key part of bootstrapping the compiler, and allows for more efficient
+    (but still verified) compiler code.
+  </p>
+
+  <p>
+    In particular, I contributed the following:
+    <ul>
+      <li> Support for monadic translation of functions with parametric polymorphism.</li>
+      <li> Permitting definition and translation of functions whose termination may depend on the monadic state.</li>
+      <li> More powerful proof automation and a simpler user-interface.</li>
+    </ul>
+  </p>
+
+<br>
+
+<h3>Other</h3>
+  <p>
+    I am involved in category theory and type theory reading groups for interest!
+  </p>
+
+<br>
