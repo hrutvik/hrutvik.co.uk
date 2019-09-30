@@ -13,18 +13,19 @@
 
 <h3>My work</h3>
   <p>
-    My work is focused on techniques for formally verifying applications written in CakeML - 
-    enabling specification and verification of their behaviour. My current aim is to work on 
-    the problem of <b>program equivalence</b> in CakeML. The (eventual) use case is as follows:
+    My work is focused on techniques for writing and formally verifying CakeML applications - enabling specification and verification of their behaviour.
+    My current aim is to work on a semantic notion of types in CakeML, allowing reasoning about programs that <i>behave</i> as if they have a certain type, but are not <i>syntactically</i> typeable.
+    Crucially, this semantic notion of types must co-exist with the more traditional syntactic one.
+    The canonical (eventual) use case is as follows:
       <ol>
-        <li> Replace existing <i>safe</i> CakeML library code (e.g. array sorting) with potentially
-              <i>unsafe</i> code (e.g. turn off array bounds checking). </li>
-        <li> Prove program equivalence of the <i>safe</i> and <i>unsafe</i> code, using my work. </li>
+        <li> Write a CakeML library which makes use of <i>unsafe</i>, syntactically untypeable code for performance (e.g. array sorting using array accesses which are not bounds-checked).</li>
+        <li> Show that this library can safely be used at the intended type - i.e. it has a <i>semantic</i> type.</li>
+        <li> A user can then write syntactically typeable code which makes use of this <i>unsafe</i> library, with no added cost to them.</li>
         <li> <b>Result</b>: unsafe, optimised code in a safe, end-to-end verified compiler! </li>
       </ol>
   </p>
 
   <p>
-    I am currently reading into logical relations and separation logic (see below) - I hope to
-    apply these to program equivalence in CakeML.
+    I am currently trying to use step-indexed logical relations to solve this problem, taking inspiration from projects such as <a href="http://plv.mpi-sws.org/rustbelt/">RustBelt</a>.
+    We hope that our approach is general enough to allow for other interesting use cases (see below).
   </p>
