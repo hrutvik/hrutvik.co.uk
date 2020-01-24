@@ -4,13 +4,14 @@
     <ul>
       <li><a href="https://www.kent.ac.uk/courses/modules/module/CO322">CO322: Foundations of Computing I</a>. First year course - foundations in: algebra, statistics, proofs, and set theory.</li>
       <li><a href="https://www.kent.ac.uk/courses/modules/module/CO545">CO545: Functional and Concurrent Programming</a>. First year course - Erlang and the actor model, Haskell.</li>
+      <li><a href="https://www.kent.ac.uk/courses/modules/module/CO518">CO518: Algorithms, Correctness and Efficiency</a>. Second year course - data structures, sorting, graphs, big-O.</li>
+      <li><a href="https://www.kent.ac.uk/courses/modules/module/CO519">CO519: Theory of Computing</a>. Second year course - logic and proof, regular languages, CFGs, computability.</li>
     </ul>
   </p>
   <p>
     I am currently leading seminars in:
     <ul>
-      <li><a href="https://www.kent.ac.uk/courses/modules/module/CO518">CO518: Algorithms, Correctness and Efficiency</a>. Second year course - data structures, sorting, graphs, big-O.</li>
-      <li><a href="https://www.kent.ac.uk/courses/modules/module/CO519">CO519: Theory of Computing</a>. Second year course - logic and proof, regular languages, CFGs, computability.</li>
+      <li><a href="https://www.kent.ac.uk/courses/modules/module/CO663">CO663: Programming Languages: Application and Design</a>. Third year course - programming language design and its trade-offs.</li>
     </ul>
   </p>
 
