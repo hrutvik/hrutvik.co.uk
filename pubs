@@ -1,6 +1,6 @@
 <p>
   I do not currently have any publications!
-  I have submitted a paper to the Journal of Automated Reasoning (JAR) as part of a collaboration (see below) - this is currently under review.
+  A collaborative paper is currently under review at the <a href="https://link.springer.com/journal/10817">Journal of Automated Reasoning</a> (see below).
 </p>
 
 <p>
@@ -12,16 +12,16 @@
 </p>
 
 <p>
-  In addition, my undergraduate dissertation can be found 
+  You can also find my undergraduate dissertation
   <a href="https://www.cs.kent.ac.uk/people/rpg/hk324/data/Hrutvik_Kanabar_dissertation.pdf">here</a>.
-  For this third-year project, I implemented and verified a compiler optimisation for the CakeML compiler.
-  I was supervised by 
-  <a href="http://www.cse.chalmers.se/~myreen/">Magnus Myreen</a> 
-  (who supervised the technical aspects of the project and CakeML), 
-  <a href="https://www.cs.kent.ac.uk/people/staff/srk21/">Stephen Kell</a> 
-  (who supervised project planning and dissertation writing), and
-  <a href="https://acjf3.github.io/">Anthony Fox</a> 
-  (who taught me the basics of HOL).
+  In this third-year project I implemented and verified a compiler optimisation for the CakeML compiler.
+  My supervisors were:
+  <a href="http://www.cse.chalmers.se/~myreen/">Magnus Myreen</a>
+  (technical - CakeML),
+  <a href="https://www.cs.kent.ac.uk/people/staff/srk21/">Stephen Kell</a>
+  (project planning and dissertation), and
+  <a href="https://acjf3.github.io/">Anthony Fox</a>
+  (technical - HOL4).
   This is what led me to my current PhD work!
 </p>
 

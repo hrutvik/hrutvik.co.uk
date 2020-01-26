@@ -1,32 +1,31 @@
 <p>
-  My PhD is on "<b>Building Verified Applications in CakeML</b>", supervised by 
+  My PhD is on "<b>Building Verified Applications in CakeML</b>", supervised by
   <a href="https://www.cs.kent.ac.uk/people/staff/sao/">Scott Owens</a>.
   This project is funded by the <a href="https://vetss.org.uk/">UK Research Institute in Verified Trustworthy Software Systems</a> (VeTSS).
 </p>
 
 <p>
-  <a href="https://cakeml.org">CakeML</a> is an open-source, functional programming language,
-  verified compiler, and proof ecosystem. The CakeML language is ML-like, and the semantics and
-  compiler algorithm are specified using the interactive theorem-prover 
-  <a href="https://hol-theorem-prover.org">HOL</a>. The compiler has been proven to preserve
-  code semantics end-to-end (from source code to machine code), and can bootstrap itself. 
+  <a href="https://cakeml.org">CakeML</a> is an open-source, ML-like programming language,
+  verified compiler, and proof ecosystem.
+  The  CakeML language, semantics, and compiler algorithm are all specified in higher-order logic, using the interactive theorem-prover <a href="https://hol-theorem-prover.org">HOL4</a>.
+  This allows end-to-end verification of semantic-preservation for the compiler, and boostrapping in the logic.
 </p>
 
 <h3>My work</h3>
   <p>
-    My work is focused on techniques for writing and formally verifying CakeML applications - enabling specification and verification of their behaviour.
-    My current aim is to work on a semantic notion of types in CakeML, allowing reasoning about programs that <i>behave</i> as if they have a certain type, but are not <i>syntactically</i> typeable.
-    Crucially, this semantic notion of types must co-exist with the more traditional syntactic one.
-    The canonical (eventual) use case is as follows:
+    My project aims to create practical techniques for writing useful, verified CakeML applications.
+    My current aim is to build a semantic type system for CakeML: this would reason about programs that <i>behave</i> as if they have a certain type, but are not <i>syntactically</i> typeable.
+    Crucially, this semantic notion of typing must co-exist with the more common syntactic one.
+    The canonical use case is:
       <ol>
-        <li> Write a CakeML library which makes use of <i>unsafe</i>, syntactically untypeable code for performance (e.g. array sorting using array accesses which are not bounds-checked).</li>
-        <li> Show that this library can safely be used at the intended type - i.e. it has a <i>semantic</i> type.</li>
-        <li> A user can then write syntactically typeable code which makes use of this <i>unsafe</i> library, with no added cost to them.</li>
+        <li> Write a fast CakeML library using <i>unsafe</i> (syntactically untypeable) code (e.g. array sorting using array accesses which are not bounds-checked).</li>
+        <li> Prove that this library is semantically well-typed - i.e. it can safely be used at the intended type.</li>
+        <li> Users should be able to write syntactically typeable code which calls this <i>unsafe</i> library with no added cost.</li>
         <li> <b>Result</b>: unsafe, optimised code in a safe, end-to-end verified compiler! </li>
       </ol>
   </p>
 
   <p>
-    I am currently trying to use step-indexed logical relations to solve this problem, taking inspiration from projects such as <a href="http://plv.mpi-sws.org/rustbelt/">RustBelt</a>.
-    We hope that our approach is general enough to allow for other interesting use cases (see below).
+    I am exploring a unary, step-indexed logical relation to solve this problem, taking inspiration from projects such as <a href="http://plv.mpi-sws.org/rustbelt/">RustBelt</a>.
+    We believe this approach is general enough to allow for other interesting use cases (see below).
   </p>

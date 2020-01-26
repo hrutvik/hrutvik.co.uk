@@ -1,55 +1,67 @@
-
-<h3>Current work - a logical relation for CakeML</h3>
+<h3>Current work - a logical relation for semantic typing in CakeML</h3>
   <p>
-    I am currently working towards <b>a unary, step-indexed logical relation for CakeML</b>, aiming to give a semantic notion to CakeML types.
-    Logical relations are families of relations on program terms, often indexed by types.
+    The top-level CakeML compiler correctness theorem requires that any source program has a non-failing semantics (to permit greater optimisation).
+    We enforce this condition in one of three ways:
+    <ul>
+      <li>Syntactic type inference and syntactic type soundness (progress + preservation): our inferencer infers a type iff a program is typeable, and by type soundness we achieve the condition.</li>
+      <li><a href="https://cakeml.org/jfp14.pdf">Proof-producing translation from HOL to CakeML</a>.</li>
+      <li><a href="https://cakeml.org/esop17.pdf">Characteristic formulae</a> (verification condition) generation and manual proof in separation logic.</li>
+    </ul>
+    Each of these present restrictions:
+    <ul>
+      <li>Syntactic typing prevents e.g. fast imperative programs which remove array bounds checks.</li>
+      <li>Translation from HOL requires functions to be specifiable in HOL - non-terminating programs are not expressible.</li>
+      <li>Separation logic proof requires a great deal of effort, even for programs which use a minimal amount of unsafety.</li>
+    </ul>
   </p>
-  
+
   <p>
-    The CakeML compiler correctness theorem assumes that the input program has a non-failing semantics - this is standard in an optimising compiler as it allows for greater optimisation.
-    Currently, this condition is enforced by a type safety theory and a sound/complete type inferencer:
-    typeable programs do not fail, and a type is inferred if and only if a program is typeable.
-    However, syntactic typing can be too strong a restriction - there are non-failing programs which are not typeable, and we would like to compile these with all the guarantees that CakeML provides.
-    In particular, fast imperative code often operates outside of these restrictions.
+    We would like a more general way of ensuring safety, which will ideally allow us to mix these three methods.
   </p>
 
   <p>
-    <b>We aim to create a logical relation which will reason about when programs can safely be considered to have a certain type.</b>
-    This notion of types must be compatible with each syntactic type rule, allowing composition of typeable and untypeable code without any added effort.
-    We would also like to integrate this with the existing 
-    <a href="https://cakeml.org/esop17.pdf"><b>characteristic formulae</b> framework for CakeML</a> 
-    to some extent.
-  These are separation logic formulae encapsulating the behaviour of a program - we would like to be able to transfer proofs from this separation logic framework to our logical relation framework in a general way.
+    <b>We plan to create a logical relation which will express a semantic type system for CakeML.</b>
+    By proving <i>compatibility lemmas</i> (semantic versions of each syntactic typing rule), we can compose syntactically typeable code and semantically typeable code with no added effort.
+    We also aim to integrate this with the existing CakeML <a href="https://cakeml.org/jfp14.pdf">refinement invariants</a> and
+    <a href="https://cakeml.org/esop17.pdf"><b>characteristic formulae</b> framework</a>
+    to some extent, so that we can re-use proofs in these frameworks for semantic typing proofs.
   </p>
 
   <p>
     Our intended use cases are:
 
     <ul>
-      <li><b>Adding unsafe features to CakeML.</b>
-        <p>Provided any unsafe features are proven to be safely encapsulated via the logical relation, this could allow for more performant code (see above).</p>
-      </li>
-      
-      <li><b>Reasoning about module boundaries and data encapsulation.</b>
+      <li><b>Permitting composition of safe and unsafe code.</b>
         <p>
-          We hope to be able to reason about data hidden by module boundaries, and prove that data invariants are preserved.
+          Provided unsafe code is well-encapsulated and so can be given a semantic type, this will allow for more performant code (see example above).
+          This is a well-known use of semantic type systems.
+        </p>
+      </li>
+
+      <li><b>Reasoning about type abstraction.</b>
+        <p>
+          Many modules hide their implementations using type abstraction, and so maintain internal invariants.
+          Semantic typing is well-known as a way of reasoning about the preservation of these invariants.
         </p>
         <p>
-          An example use case is Candle, the CakeML version of a HOL kernel.
-          In the LCF tradition, HOL (and therefore Candle) uses a core trusted kernel which defines a theorem type and implements primitive inference rules.
-          This module hides the theorem type, relying on the strong typing of ML (CakeML) to ensure that only it can construct theorems, and so ensure that all theorems are correctly formed from the primitive inference rules.
-          In order to prove that all theorems derived by Candle are sound with respect to its logical axioms, we must show that the theorem datatype is correctly hidden by the kernel module.
+          We aim to use this to prove soundness for Candle, a HOL theorem-proving kernel implemented in CakeML.
+          Like all LCF-style kernels, Candle implements a core module which implements and hides a theorem datatype, exposing only primitive inference rules operating on this datatype.
+          The strong typing of CakeML ensures that only the module can construct theorems, so all theorems must be created using only these primitive rules.
+          Proving soundness of Candle therefore relies on proving the type abstraction holds.
         </p>
       </li>
 
       <li><b>Compiling languages with stronger type systems to CakeML.</b>
         <p>
-          We would like to be able to compile languages with dependent types, type classes, and so on into CakeML, while preserving our ability to reason about their safety.
+          We aim to compile languages with stronger type systems (dependent typing, type classes, and so on) to CakeML in a verified way.
+          Ideally each compilation will produce a semantic type judgement, preserving our ability to reason about the safety of compiled code and also compose it with code written in CakeML.
         </p><p>
           For example, the Coq theorem-prover can (unsafely) extract code to OCaml.
-          As OCaml has a weaker type system than the logic of Coq, the extractor must insert unsafe casts in the OCaml code.
-          This is considered "safe" because the extracted code type-checks in Coq, and so should not fail in OCaml.
-          However, we are interested by the possibility of extracting to CakeML, and using our logical relation to reason about safety at the CakeML level.
+          The weaker type system of OCaml necessitates insertion of unsafe casts in the extracted code, losing formal proof of safety.
+          However, a verified extraction to CakeML could preserve safety using our semantic type system.
+          This would also allow composition with our compiler correctness theorem, and so enable a verified compilation pipeline from Coq to target code.
+          For this, we would take inspiration from projects such as <a href="https://www.cs.princeton.edu/~appel/certicoq/">CertiCoq</a> and
+          <a href="https://www.irif.fr/~sozeau/research/publications/drafts/Coq_Coq_Correct.pdf">Coq Coq Correct!</a>.
         </p>
       </li>
     </ul>
@@ -59,20 +71,17 @@
 
 <h3>Previous work - translation from higher-order logic to stateful CakeML</h3>
   <p>
-    This work was submitted to the Journal of Automated Reasoning (JAR), and is currently under review.
+    This work is under review for a special issue of the <a href="https://link.springer.com/journal/10817">Journal of Automated Reasoning (JAR)</a>.
   </p>
 
   <p>
-    I was previously involved in an effort to improve the
-    <a href="https://cakeml.org/ijcar18.pdf"><b>monadic translator</b></a>
-    in CakeML, with
+    I was involved in an effort to improve CakeML's
+    <a href="https://cakeml.org/ijcar18.pdf"><b>monadic translator</b></a>, with
     <a href="https://www.chalmers.se/en/staff/Pages/oskar-abrahamsson.aspx">Oskar Abrahamsson</a>
-    and other CakeML developers. This machinery allows translation of pure functions written in 
-    the higher-order logic of HOL into stateful CakeML, using a state-and-exception monad.
-    Each translation is proof-producing: a theorem is generated which states that the generated
-    CakeML code has the same behaviour as the HOL function.
-    This is a key part of bootstrapping the compiler, and allows for more efficient
-    (but still verified) compiler code.
+    and other CakeML developers.
+    This machinery translates higher-order logic functions written in a state-and-exception monad to stateful CakeML, allowing for generation of more efficient code.
+    As with CakeML's <a href="https://cakeml.org/jfp14.pdf">pure translator</a>, each translation produces a proof that the generated CakeML correctly implements the HOL function.
+    These translators are key to bootstrapping the CakeML compiler.
   </p>
 
   <p>
