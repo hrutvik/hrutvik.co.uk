@@ -4,90 +4,106 @@ title: Research
 permalink: /research/
 ---
 
+I study **programming languages** and **formal verification** via **interactive theorem-proving**: I consider mathematically rigorous specifications of programming languages, and try to prove interesting properties about them using machine-assisted reasoning.
+
+My focus is [CakeML](https://cakeml.org): an open-source, ML-like programming language, verified compiler, and proof ecosystem.
+The CakeML language, semantics, and compiler algorithm are all specified in higher-order logic (HOL), using the interactive theorem-prover [HOL4](https://hol-theorem-prover.org).
+This allows both end-to-end verification of the compiler, and bootstrapping within the logic.
+
+
 ## Publications
 
-- *Proof-Producing Synthesis of CakeML from Monadic HOL Functions* - Oskar Abrahamsson, Son Ho, **Hrutvik Kanabar**, Ramana Kumar, Magnus O. Myreen, Michael Norrish, Yong Kiam Tan. To appear, [Journal of Automated Reasoning](https://link.springer.com/journal/10817).
+- **[Proof-Producing Synthesis of CakeML from Monadic HOL Functions](https://rdcu.be/cdUr7).**  
+  Oskar Abrahamsson, Son Ho, ***Hrutvik Kanabar***, Ramana Kumar, Magnus O. Myreen, Michael Norrish, Yong Kiam Tan.  
+  [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817), 2020, Springer.
 
-### Other
 
-Recently, I placed second at the [POPL 2020 Student Research Competition](https://popl20.sigplan.org/track/POPL-2020-Student-Research-Competition) (see above).
+## My project
 
-You can also find my undergraduate dissertation [here](/assets/pdf/Hrutvik_Kanabar_dissertation.pdf).
-In this third-year project I implemented and verified a compiler optimisation for the CakeML compiler.
-My supervisors were: [Magnus Myreen](http://www.cse.chalmers.se/~myreen/) (technical - CakeML), [Stephen Kell](https://www.cs.kent.ac.uk/people/staff/srk21/) (project planning and dissertation), and [Anthony Fox](https://acjf3.github.io/) (technical - HOL4).
-This is what led me to my current PhD work!
+My project is titled "*Building Verified Applications in [CakeML](https://cakeml.org/)*" and is funded by the [UK Research Institute in Verified Trustworthy Software Systems](https://vetss.org.uk/) (VeTSS).
 
-## My work
+***I gave a talk on my current work in Dec 2020 - [contact me](mailto:hk324@kent.ac.uk) if you would like to see a recording.***
 
-[CakeML](https://cakeml.org) is an open-source, ML-like programming language, verified compiler, and proof ecosystem.
-The CakeML language, semantics, and compiler algorithm are all specified in higher-order logic, using the interactive theorem-prover [HOL4](https://hol-theorem-prover.org).
-This allows end-to-end verification of semantic-preservation for the compiler, and boostrapping in the logic.
+As the CakeML project matures, I aim to create practical techniques for writing useful, verified applications in CakeML.
+I am particularly interested in improving performance in imperative compiler benchmarks, without compromising the guarantees provided by the CakeML ecosystem -- currently, we suffer as we cannot straightforwardly use array accesses which are not bounds-checked.
+This is due to the formulation of our [compiler correctness result](#compiler-correctness-in-cakeml).
 
-My project aims to create practical techniques for writing useful, verified CakeML applications.
-My current aim is to build a semantic type system for CakeML: this would reason about programs that *behave* as if they have a certain type, but are not *syntactically* typeable.
-Crucially, this semantic notion of typing must co-exist with the more common syntactic one.
-The canonical use case is:
-1. Write a fast CakeML library using *unsafe* (syntactically untypeable) code (e.g. array sorting using array accesses which are not bounds-checked).
-2. Prove that this library is semantically well-typed - i.e. it can safely be used at the intended type.
-3. Users should be able to write syntactically typeable code which calls this *unsafe* library with no added cost.
-4. **Result**: unsafe, optimised code in a safe, end-to-end verified compiler!
 
-I am exploring a unary, step-indexed logical relation to solve this problem, taking inspiration from projects such as [RustBelt](http://plv.mpi-sws.org/rustbelt/).
-We believe this approach is general enough to allow for other interesting use cases (see below).
+### Compiler correctness in CakeML
 
-### Current work - a logical relation for semantic typing in CakeML
+The CakeML compiler is proved to preserve the semantics of input source programs in output machine code, according to validated models of instruction set architectures.
+***However***, our compiler correctness result requires the input source program to be well-formed - it must have a well-defined semantics (i.e. it does not get *stuck*, or cause a runtime type error).
 
-The top-level CakeML compiler correctness theorem requires that any source program has a non-failing semantics (to permit greater optimisation).
-We enforce this condition in one of three ways:
-* Syntactic type inference and syntactic type soundness (progress + preservation): our inferencer infers a type iff a program is typeable, and by type soundness we achieve the condition
-* [Proof-producing translation from HOL to CakeML](https://cakeml.org/jfp14.pdf).
-* [Characteristic formulae](https://cakeml.org/esop17.pdf) (verification condition) generation and manual proof in separation logic.
+Currently, this condition is enforced in one of three ways:
+- Syntactic type-inference: we infer a type *iff* a program is typeable, and can appeal to a syntactic type soundness (progress + preservation) result.
+- [Proof-producing translation from HOL to CakeML](https://cakeml.org/jfp14.pdf): we generate CakeML systematically from computable HOL functions, proving per translation that the resulting CakeML correctly models the (total) HOL function. This is the [key to bootstrapping the compiler](http://www.cse.chalmers.se/~myreen/cpp2021-bootstrap-myreen.pdf).
+- [Characteristic formulae](https://cakeml.org/esop17.pdf): we generate verification conditions for a given program and use manual proof in a separation logic.
 
-Each of these present restrictions:
-* Syntactic typing prevents e.g. fast imperative programs which remove array bounds checks.
-* Translation from HOL requires functions to be specifiable in HOL - non-terminating programs are not expressible.
-* Separation logic proof requires a great deal of effort, even for programs which use a minimal amount of unsafety.
+However, each of these has its own limitations:
+- Syntactic typing in a type-sound language prevents e.g. use of array accesses which are not bounds-checked.
+- Translation from HOL is limited to functions expressible in HOL only.
+- Proof in a separation logic is difficult, even for relatively simple programs.
 
-We would like a more general way of ensuring safety, which will ideally allow us to mix these three methods.
+We would like a trade-off between these methods, so that we can combine the compositionality and ease-of-use of syntactic typing or translation from HOL, with the expressivity of proof in separation logic - but while avoiding the restrictions of the former and the effort of the latter.
+We believe [semantic type soundness](#semantic-type-soundness-for-cakeml) holds the key.
 
-**We plan to create a logical relation which will express a semantic type system for CakeML.**
-By proving *compatibility lemmas* (semantic versions of each syntactic typing rule), we can compose syntactically typeable code and semantically typeable code with no added effort.
-We also aim to integrate this with the existing CakeML [refinement invariants](https://cakeml.org/jfp14.pdf) and [**characteristic formulae**](https://cakeml.org/esop17.pdf) framework to some extent, so that we can re-use proofs in these frameworks for semantic typing proofs.
 
-Our intended use cases are:
-* **Permitting composition of safe and unsafe code.**
-  Provided unsafe code is well-encapsulated and so can be given a semantic type, this will allow for more performant code (see example above).
-  This is a well-known use of semantic type systems.
+### Semantic type soundness for CakeML
 
-* **Reasoning about type abstraction.**
-  Many modules hide their implementations using type abstraction, and so maintain internal invariants.
-  Semantic typing is well-known as a way of reasoning about the preservation of these invariants.
+My current aim is to produce a semantic type soundness result for CakeML.
+This would permit reasoning about programs that are *safe to use* as if they have a certain type, but are not *syntactically* typeable.
 
-  We aim to use this to prove soundness for Candle, a HOL theorem-proving kernel implemented in CakeML.
-  Like all LCF-style kernels, Candle implements a core module which implements and hides a theorem datatype, exposing only primitive inference rules operating on this datatype.
-  The strong typing of CakeML ensures that only the module can construct theorems, so all theorems must be created using only these primitive rules.
-  Proving soundness of Candle therefore relies on proving the type abstraction holds.
+Semantic type soundness is [well-studied](https://blog.sigplan.org/2019/10/17/what-type-soundness-theorem-do-you-really-want-to-prove/) (see [here](https://www.youtube.com/watch?v=8Xyk_dGcAwk) for a presentation), and requires construction of a unary, step-indexed logical relation which expresses "semantic typing".
+Any notion of semantic typing must be proved *compatible* with syntactic typing: for every syntactic typing rule, we should be able to derive a semantic equivalent.
+However, expressing a suitable logical relation in the simply-typed logic of HOL4 is not at all straightforward.
 
-* **Compiling languages with stronger type systems to CakeML.**
-  We aim to compile languages with stronger type systems (dependent typing, type classes, and so on) to CakeML in a verified way.
-  Ideally each compilation will produce a semantic type judgement, preserving our ability to reason about the safety of compiled code and also compose it with code written in CakeML.
+Ideally, our notion of semantic typing could integrate with the existing CakeML proof ecosystem in some way (in particular, with *[refinement invariants](https://cakeml.org/jfp14.pdf)* and *[characteristic formulae](https://cakeml.org/esop17.pdf)*).
+This would permit the re-use of existing proofs in these frameworks to derive semantic typing results.
 
-  For example, the Coq theorem-prover can (unsafely) extract code to OCaml.
-  The weaker type system of OCaml necessitates insertion of unsafe casts in the extracted code, losing formal proof of safety.
-  However, a verified extraction to CakeML could preserve safety using our semantic type system.
-  This would also allow composition with our compiler correctness theorem, and so enable a verified compilation pipeline from Coq to target code.
-  For this, we would take inspiration from projects such as [CertiCoq](https://www.cs.princeton.edu/~appel/certicoq/) and [Coq Coq Correct!](https://www.irif.fr/~sozeau/research/publications/drafts/Coq_Coq_Correct.pdf).
 
-### Previous work - translation from higher-order logic to stateful CakeML
+#### Uses in CakeML
 
-This work will appear in a special issue of the [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817) (see above).
+- **Fast, safe, imperative libraries.**  
+  We can improve imperative compiler benchmarks by safely encapsulating inherently *unsafe* features (such as array accesses which are not bounds-checked).
+  Semantic typing provides a verification condition, describing exactly what it means to be safely-encapsulated -- i.e. a user of the library can only observe safe behaviour as long as they write syntactically well-typed code.
+  Critically, *compatibility* of semantic typing places the proof burden on the library writer only - we can compose their proof of semantic typing with type inference over the user's code, to produce an overall result of semantic typing.
 
-I was involved in an effort to improve CakeML's [**monadic translator**](https://cakeml.org/ijcar18.pdf), with [Oskar Abrahamsson](https://www.chalmers.se/en/staff/Pages/oskar-abrahamsson.aspx) and other CakeML developers.
-This machinery translates higher-order logic functions written in a state-and-exception monad to stateful CakeML, allowing for generation of more efficient code.
-As with CakeML's [pure translator](https://cakeml.org/jfp14.pdf), each translation produces a proof that the generated CakeML correctly implements the HOL function.
-These translators are key to bootstrapping the CakeML compiler.
+- **Reasoning about type abstraction.**  
+  Many modules hide their implementations using type abstraction, permitting module-writers to maintain internal invariants.
+  Semantic typing is a well-known way of proving that such invariants are preserved.
+
+  We aim to (re-)prove soundness for [Candle](https://cakeml.org/jarhol.pdf), a HOL theorem-proving kernel implemented in CakeML.
+  Like all [LCF](https://en.wikipedia.org/wiki/Logic_for_Computable_Functions)-style kernels, Candle hides its theorem datatype in a module which exposes only primitive inference rules - soundness follows because only this module can construct theorems.
+
+- **Language interoperability.**  
+  CakeML can be targeted as a mature, verified compiler backend by any language aiming for end-to-end compiler verification (*cf.* LLVM IR for non-verified compilers).
+  Such languages may have type systems incompatible with that of CakeML (e.g. dependent typing, linear types, etc.). However, in certain cases we may safely compose code compiled from these languages with code written directly in CakeML, by proving that the compilation to CakeML produces semantically well-typed code.
+
+  One candidate for this approach is [PureCake](https://github.com/cakeml/pure): an in-development, call-by-need language (similar to the [Glasgow Haskell Compiler](https://www.haskell.org/ghc/) Core language) which will compile to CakeML.
+  A more exotic possibility is verified extraction to CakeML from the [Coq](https://coq.inria.fr/) proof assistant - currently Coq can extract code to OCaml, with the insertion of unsafe casts.
+
+
+## Other work
+
+- **I placed second at the [POPL 2020 Student Research Competition](https://popl20.sigplan.org/track/POPL-2020-Student-Research-Competition) in Jan 2020.**
+  This involved three rounds: an [extended abstract](/assets/pdf/popl20-src/VerifiedEfficientLibrariesForCakeML.pdf), a [poster](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-poster.pdf), and a [presentation](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-presentation.pdf).
+
+- **I received a Palantir Prize for a highly commended [undergraduate dissertation](/assets/pdf/Hrutvik_Kanabar_dissertation.pdf) in 2018.**
+  I implemented and verified a compiler optimsation for the CakeML compiler, supervised by
+    [Magnus Myreen](http://www.cse.chalmers.se/~myreen/) (technical - CakeML),
+    [Stephen Kell](https://www.cs.kent.ac.uk/people/staff/srk21/) (project planning and dissertation), and
+    [Anthony Fox](https://acjf3.github.io/) (technical - HOL4).
+  This is what led me to my current PhD work!
+
+
+### Translation from higher-order logic to stateful CakeML
+
+*This work has been [published](#publications).*
+
+I worked with [Oskar Abrahamsson](https://www.chalmers.se/en/staff/Pages/oskar-abrahamsson.aspx) and other developers to improve CakeML's *[monadic translator](https://cakeml.org/ijcar18.pdf)*.
+This machinery augments CakeML's [pure translator](https://cakeml.org/jfp14.pdf), translating HOL functions written in a state-and-exception monad to stateful CakeML.
 
 In particular, I contributed the following:
-* Support for monadic translation of functions with parametric polymorphism.
-* Permitting definition and translation of functions whose termination may depend on the monadic state.
-* More powerful proof automation and a simpler user-interface.
+- Support for monadic translation of functions which use parametric polymorphism.
+- Permitting definition and translation of functions whose termination may depend on the monadic state.
+- More powerful proof automation and a simpler user-interface.
