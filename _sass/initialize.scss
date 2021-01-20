@@ -1,0 +1,44 @@
+// Fonts
+$base-font-family:   "Noto Sans", Arial, sans-serif !default;
+$base-font-size:     14px !default;
+$base-font-weight:   300 !default;
+$base-line-height:   1.5 !default;
+$base-font-color:    #626262;
+$dark-font-color:    #393939;
+$link-color-light:   #267CB9;
+$link-colour-dark:   #069;
+
+// Colours
+$brand-color:        #828282 !default;
+$brand-color-light:  lighten($brand-color, 40%) !default;
+$brand-color-dark:   darken($brand-color, 25%) !default;
+
+$background-color:   #fdfdfd !default;
+
+// Spacing
+$spacing-unit:       30px !default;
+$small-spacing-unit: 20px !default;
+
+// Sizing
+$content-width:      800px !default;
+$on-medium:          600px !default;
+$on-large:           900px !default;
+
+// Notice the following mixin uses max-width, in a deprecated, desktop-first
+// approach, whereas media queries used elsewhere now use min-width.
+@mixin media-query($device) {
+  @media screen and (max-width: $device) {
+    @content;
+  }
+}
+
+@mixin relative-font-size($ratio) {
+  font-size: #{$ratio}rem;
+}
+
+// Clearfix
+%clearfix:after {
+  content: "";
+  display: table;
+  clear: both;
+}

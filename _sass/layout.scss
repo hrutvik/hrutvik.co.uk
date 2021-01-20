@@ -1,0 +1,115 @@
+@import "initialize";
+
+// Resets
+body, h1, h2, h3, h4, h5, h6, p, blockquote, pre, hr, dl, dd, ol, ul, figure {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: $background-color;
+  font: $base-font-weight #{$base-font-size}/#{$base-line-height} $base-font-family;
+  color: $base-font-color;
+  font-kerning: normal;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  overflow-wrap: break-word;
+}
+
+p, ul, ol {
+  margin: 0 0 $small-spacing-unit;
+}
+
+h2, h3, h4, h5, h6 {
+  margin: $spacing-unit 0 $small-spacing-unit 0;
+}
+
+h1, h2, h3 {
+  line-height: 1.1;
+}
+
+h1 {
+  @include relative-font-size(1.8);
+  margin-bottom: $spacing-unit;
+}
+
+h1, h2, h3, h4, h5, h6{
+  color: $dark-font-color;
+}
+
+strong {
+  color: $dark-font-color;
+  font-weight:700;
+}
+
+ol, ul {
+  padding-inline-start: $spacing-unit;
+}
+
+li::marker {
+  color: $dark-font-color;
+}
+
+a {
+  color: $link-color-light;
+  text-decoration: none;
+
+  &:hover, &:focus {
+    color: $link-colour-dark;
+    font-weight: bold;
+  }
+}
+
+img {
+  max-width: 100%;
+}
+
+.wrapper {
+  width: $content-width;
+  padding: $spacing-unit $spacing-unit;
+  margin: 0 auto;
+}
+
+.leftbar {
+  max-width: 270px;
+  width: auto;
+  float: left;
+}
+
+.rightbar {
+  max-width: 470px;
+  width: auto;
+  float: right;
+  padding-bottom: $spacing-unit;
+}
+
+@include media-query($on-large) {
+  .wrapper {
+    width: auto;
+    margin: 0;
+  }
+
+  .leftbar, .rightbar {
+    float: none;
+    position: static;
+    width: auto;
+  }
+
+  .rightbar {
+    max-width: 100%;
+    border: 1px solid $brand-color-light;
+    border-width: 1px 0 0 0;
+    padding: $small-spacing-unit 0;
+  }
+
+  .leftbar {
+    max-width: 270px;
+  }
+}
+
+@include media-query ($on-medium) {
+  body {
+    word-wrap: break-word;
+  }
+}
