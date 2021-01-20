@@ -12,7 +12,7 @@ permalink: /research/
 
 Recently, I placed second at the [POPL 2020 Student Research Competition](https://popl20.sigplan.org/track/POPL-2020-Student-Research-Competition) (see above).
 
-You can also find my undergraduate dissertation [here](./data/Hrutvik_Kanabar_dissertation.pdf).
+You can also find my undergraduate dissertation [here](/assets/pdf/Hrutvik_Kanabar_dissertation.pdf).
 In this third-year project I implemented and verified a compiler optimisation for the CakeML compiler.
 My supervisors were: [Magnus Myreen](http://www.cse.chalmers.se/~myreen/) (technical - CakeML), [Stephen Kell](https://www.cs.kent.ac.uk/people/staff/srk21/) (project planning and dissertation), and [Anthony Fox](https://acjf3.github.io/) (technical - HOL4).
 This is what led me to my current PhD work!
