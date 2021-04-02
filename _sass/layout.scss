@@ -65,6 +65,56 @@ img {
   max-width: 100%;
 }
 
+// Table of contents
+#markdown-toc ul {
+  margin-bottom: 0
+}
+
+/**
+ * Code formatting
+ */
+pre, code {
+  font-family: Fira Code, monospace;
+  border: 1px solid $brand-color-light;
+  border-radius: 3px;
+  background-color: lighten($brand-color-light, 10%);
+  white-space: pre;
+  font-size: 95%;
+}
+
+code {
+  padding: 1px 5px;
+}
+
+pre {
+  padding: 8px 12px;
+
+  > code {
+    border: 0;
+    padding-right: 0;
+    padding-left: 0;
+  }
+}
+
+/**
+ * Tables
+ */
+table {
+  border-style: hidden;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 2px solid $brand-color-light;
+  vertical-align: middle;
+  text-align: center;
+  padding: 1ex;
+}
+
+#right, th + th, td + td {
+  text-align: left;
+}
+
 .wrapper {
   width: $content-width;
   padding: $spacing-unit $spacing-unit;
