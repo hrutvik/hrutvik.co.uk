@@ -97,22 +97,27 @@ pre {
 }
 
 /**
- * Tables
+ * Definition lists
  */
-table {
-  border-style: hidden;
-  border-collapse: collapse;
+dl {
+  display: grid;
+  grid-template-columns: max-content auto;
+  grid-gap: 2px;
+  background-color: $brand-color-light;
 }
 
-th, td {
-  border: 2px solid $brand-color-light;
-  vertical-align: middle;
+dt {
+  grid-column: 1;
   text-align: center;
   padding: 1ex;
+  background-color: $background-color;
 }
 
-#right, th + th, td + td {
+dd {
+  grid-column: 2;
   text-align: left;
+  padding: 1ex;
+  background-color: $background-color;
 }
 
 .wrapper {
