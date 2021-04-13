@@ -4,7 +4,8 @@ title: HOL4 tactic cheatsheet
 permalink: /hol4-tactic-cheatsheet/
 ---
 
-*Adapted from [Magnus Myreen](http://www.cse.chalmers.se/~myreen/)'s [cheatsheet](http://sange.fi/~magnus/cheatsheet.txt)*
+*Adapted from [Magnus Myreen](http://www.cse.chalmers.se/~myreen/)'s [cheatsheet](http://sange.fi/~magnus/cheatsheet.txt).*
+*See also [Arve Gengelbach](https://user.it.uu.se/~arvge836/)'s [tips and tricks](https://user.it.uu.se/~arvge836/holtactics.html).*
 
 **Table of contents**
 * TOC
@@ -13,29 +14,45 @@ permalink: /hol4-tactic-cheatsheet/
 
 ## Preliminaries
 
+  - Join the `#hol` channel on the [CakeML Slack](https://join.slack.com/t/cakeml/shared_invite/MjM1NjEyODgxODkzLTE1MDQzNjgwMTUtYjI4YTdlM2VmMQ).
+
+  - Learn how to interact with HOL4 using the [documentation](https://hol-theorem-prover.org/#doc).
+    - For Emacs, the [short guide](https://hol-theorem-prover.org/HOL-interaction.pdf) or [complete documentation](https://hol-theorem-prover.org/hol-mode.html).
+    - For Vim, the [plugin documentation](https://github.com/HOL-Theorem-Prover/HOL/blob/master/tools/vim/README.md).
+      At first, you should use the [`vimhol.sh`](https://github.com/HOL-Theorem-Prover/HOL/blob/master/tools/vim/README.md#vimholsh-script) script to run side-by-side Vim and HOL4 using `tmux`.
+
   - Add the following to your `.hol-config.sml` (in your home directory):
     ```
     val m = Hol_pp.print_apropos;
     val f = Hol_pp.print_find;
     ```
     This allows you to use the following in your HOL4 REPL:
-      - <code>m ``<i>pattern</i>``</code> to search for theorems with subterms matching the supplied pattern.
-      - <code>f "<i>string</i>"</code> to search for theorems with names matching the supplied string.
+    - <code>m ``<i>pattern</i>``</code> to search for theorems with subterms matching the supplied pattern.
+    - <code>f "<i>string</i>"</code> to search for theorems with names matching the supplied string.
+
   - You can also add the following if you wish:
-      ```
-      local
-        val pp = print o Hol_pp.data_list_to_string;
-      in
-        fun ff x y = DB.find y    |> DB.find_in x    |> pp;
-        fun mm x y = DB.apropos y |> DB.apropos_in x |> pp;
-        fun fm x y = DB.apropos y |> DB.find_in x    |> pp;
-        fun mf x y = DB.find y    |> DB.apropos_in x |> pp;
-      end;
-      ```
-      These functions combine the functionality of `m` and `f` above, allowing you to nest two searches.
+    ```
+    local
+      val pp = print o Hol_pp.data_list_to_string;
+    in
+      fun ff x y = DB.find y    |> DB.find_in x    |> pp;
+      fun mm x y = DB.apropos y |> DB.apropos_in x |> pp;
+      fun fm x y = DB.apropos y |> DB.find_in x    |> pp;
+      fun mf x y = DB.find y    |> DB.apropos_in x |> pp;
+    end;
+    ```
+    These functions combine the functionality of `m` and `f` above, allowing you to nest two searches.
+
   - Use <code>help "<i>string</i>"</code> in the HOL4 REPL to examine documentation for ML-level identifiers.
+
+  - Bookmark the [HOL4 online helpdocs](https://hol-theorem-prover.org/kananaskis-14-helpdocs/help/HOLindex.html), for quick access to interactive documentation.
+    This is particularly useful for discovering useful definitions in theories.
+
+  - You can also search for constants by type, using <code>find_consts ``:<i>type</i>``</code>.
+
   - Be sure to `open HolKernel boolLib bossLib BasicProvers dep_rewrite` interactively.
-  Otherwise, some of the tactics below may not be in scope.
+    Otherwise, some of the tactics below may not be in scope.
+
   - Remember that HOL4 exposes various useful ML bindings, including:
     - `f o g` - function composition
     - `x |> f` - function application (i.e. `f x`), useful for chaining
@@ -223,14 +240,16 @@ It is often useful to perform case splits over the course of a proof.
 : Like `CASE_TAC`, but picks the top-most `case` expression.
 
 `every_case_tac`
-: Splits every possible `case` expression. This can be slow and explode the number of subgoals!
+: Splits every possible `case` expression.
+  This can be slow and explode the number of subgoals!
 
 <code>CaseEq "<i>string</i>"</code>
 : Returns a theorem of the form `(case x of ...) = v <=> ...`, where the type of `x` is given by the supplied string.
   This is intended for use with simplification, where it can help remove tautologies/absurdities in `case` expressions.
 
 `AllCaseEqs()`
-: Like `CaseEq`, but returns a conjunction of all currently-available cases theorems. Most commonly used as `gvs[AllCaseEqs()]`.
+: Like `CaseEq`, but returns a conjunction of all currently-available cases theorems.
+  Most commonly used as `gvs[AllCaseEqs()]`.
 
 
 ## Subgoal management
@@ -285,6 +304,12 @@ In many cases, we may want to state exactly how the goal should be taken apart (
 `gen_tac`
 : Removes a top-level `∀`-quantified variable.
 
+`AP_TERM_TAC`
+: Reduces a goal of the form `f x = f y` to `x = y`.
+
+`AP_THM_TAC`
+: Reduces a goal of the form `f x = g x` to `f = g`.
+
 `impl_tac`
 : For a goal of the form `(A ==> B) ==> C`, splits into the two subgoals `A` and `B ==> C`.
   `impl_keep_tac` is a variant which keeps `A` as an assumption in the `B ==> C` subgoal.
@@ -305,8 +330,10 @@ In many cases, we may want to state exactly how the goal should be taken apart (
 Managing assumptions is key to making progress in many goal states.
 This involves both the introduction and selection of assumptions.
 
-Note that when we select an assumption, we usually want to process it further. In these cases, we use functions of type `(thm -> tactic) -> tactic` - i.e. they select an assumption (of type `thm`), apply the given function (of type `thm -> tactic`, pronounced "theorem-tactic", and abbreviated `thm_tactic`) to it, and return the resulting tactic.
-These functions tend to have at least two variants: one which leaves the original assumption untouched (only operating on a copy), and one which removes the original assumption. The latter usually have a `"_x_"` in their names.
+Note that when we select an assumption, we usually want to process it further.
+In these cases, we use functions of type `(thm -> tactic) -> tactic` - i.e. they select an assumption (of type `thm`), apply the given function (of type `thm -> tactic`, pronounced "theorem-tactic", and abbreviated `thm_tactic`) to it, and return the resulting tactic.
+These functions tend to have at least two variants: one which leaves the original assumption untouched (only operating on a copy), and one which removes the original assumption.
+The latter usually have a `"_x_"` in their names.
 
 <code>assume_tac <i>theorem</i></code>
 : Introduces the supplied theorem into the assumptions.
@@ -372,7 +399,8 @@ In some cases, it is useful to generalise a goal in order to use a suitable indu
 
 <code>imp_res_tac <i>theorem</i></code>
 : Adds add all immediate consequences of the supplied theorem to the assumptions (i.e. performs resolution).
-  The theorem should be an implication or bi-implication. Note that this can cause an explosion in the number of assumptions.
+  The theorem should be an implication or bi-implication.
+  Note that this can cause an explosion in the number of assumptions.
 
 `res_tac`
 : Like `imp_res_tac`, but resolves all assumptions with each other (it takes no input theorem).
@@ -417,7 +445,8 @@ HOL4 automatically generates fresh names where necessary, e.g. for case splits a
 This is usually by appending apostrophes, and the resulting names become ugly.
 Sometimes large terms are generated too, and these are unwieldy.
 
-Small changes to proofs can change variable naming and large expression structure quite easily - explicitly relying on automatically-chosen variable names or the exact phrasing of large expressions can lead to brittle proofs. Both are therefore bad style.
+Small changes to proofs can change variable naming and large expression structure quite easily - explicitly relying on automatically-chosen variable names or the exact phrasing of large expressions can lead to brittle proofs.
+Both are therefore bad style.
 Instead, we can rename variables appropriately, and abbreviate large terms.
 
 <code>rename1 `<i>pattern</i>`</code>
@@ -472,13 +501,15 @@ Some patterns arise very often in proofs.
     These patterns arise very commonly, particularly during inductive proof.
     Almost any assumption selection function can be used with almost any theorem-tactic - here are a few examples.
     - `first_x_assum drule` - instantiates the first antecedent of an implicational assumption with another assumption (taking the newest if there are multiple).
-    - ``qpat_x_assum `...` $ irule_at Any`` - select the implicational assumption matching the pattern, and match its conclusion against some part of the goal. Remove that part of the goal, and add the (appropriately instantiated) antecedents of the assumptions to the goal.
+    - ``qpat_x_assum `...` $ irule_at Any`` - select the implicational assumption matching the pattern, and match its conclusion against some part of the goal.
+      Remove that part of the goal, and add the (appropriately instantiated) antecedents of the assumptions to the goal.
     - `last_x_assum $ qspecl_then [...] mp_tac` - select an assumption which can be instantiated with the given variables, and add it as an implication to the goal (taking the oldest if there are multiple).
     - `pop_assum $ drule_then assume_tac` - `drule` the newest assumption, and add it back as an assumption.
     - `disch_then drule` provides a useful continuation to `drule`: takes `A` from a goal of the form `A ==> B` and effectively attempts `drule A`.
     - *and so on*
   - **[Case splits](#case-splits) followed by [simplification](#rewriting) and [renaming](#renaming-and-abbreviating).**
-    Case splits introduce fresh variable names and equalities. Simplification can use the equalities, and renaming cleans up the fresh names.
+    Case splits introduce fresh variable names and equalities.
+    Simplification can use the equalities, and renaming cleans up the fresh names.
     - ``TOP_CASE_TAC >> gvs[] >> rename1 `...` ``
     - ``Cases_on _ >> simp[] >> qmatch_goalsub_abbrev_tac `...` ``
     - *and so on*
