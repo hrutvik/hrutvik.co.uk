@@ -27,7 +27,7 @@ permalink: /hol4-tactic-cheatsheet/
     val f = Hol_pp.print_find;
     ```
     This allows you to use the following in your HOL4 REPL:
-    - <code>m ``<i>pattern</i>``</code> to search for theorems with subterms matching the supplied pattern.
+    - <code>m &grave;&grave;<i>pattern</i>&grave;&grave;</code> to search for theorems with subterms matching the supplied pattern.
     - <code>f "<i>string</i>"</code> to search for theorems with names matching the supplied string.
 
   - You can also add the following if you wish:
@@ -48,7 +48,7 @@ permalink: /hol4-tactic-cheatsheet/
   - Bookmark the [HOL4 online helpdocs](https://hol-theorem-prover.org/kananaskis-14-helpdocs/help/HOLindex.html), for quick access to interactive documentation.
     This is particularly useful for discovering useful definitions in theories.
 
-  - You can also search for constants by type, using <code>find_consts ``:<i>type</i>``</code>.
+  - You can also search for constants by type, using <code>find_consts &grave;&grave;:<i>type</i>&grave;&grave;</code>.
 
   - Be sure to `open HolKernel boolLib bossLib BasicProvers dep_rewrite` interactively.
     Otherwise, some of the tactics below may not be in scope.
@@ -200,16 +200,16 @@ Many proofs rely on induction, and there are several ways to induct in HOL4.
 : Inducts over the first variable in a `∀`-quantified goal, based on the type of the variable.
   For example, applying `Induct` to `∀ n : num. P n` begins induction over the natural number `n`, giving a base case `0` and a step/successor case.
 
-<code>Induct_on `<i>term</i>`</code>
+<code>Induct_on &grave;<i>term</i>&grave;</code>
 : Inducts over the given term, based on its type.
-  This can be used similarly to `Induct` - e.g. to prove `P (n : num)` we can use <code>Induct_on `n`</code>.
-  However, we can also induct over an inductive relation - given a relation `is_even` and a goal `is_even n`, we can use <code>Induct_on `is_even`</code>.
+  This can be used similarly to `Induct` - e.g. to prove `P (n : num)` we can use <code>Induct_on &grave;n&grave;</code>.
+  However, we can also induct over an inductive relation - given a relation `is_even` and a goal `is_even n`, we can use <code>Induct_on &grave;is_even&grave;</code>.
 
 <code>_ using <i>theorem</i></code>
-: Used as as suffix to `Induct` or <code>Induct_on `<i>term</i>`</code> to specify a particular induction theorem for use.
-  For example, <code>Induct_on `l` using SNOC_INDUCT</code> begins induction over list `l` from the tail, rather than the head (`SNOC` is the reverse of `CONS`).
+: Used as as suffix to `Induct` or <code>Induct_on &grave;<i>term</i>&grave;</code> to specify a particular induction theorem for use.
+  For example, <code>Induct_on &grave;l&grave; using SNOC_INDUCT</code> begins induction over list `l` from the tail, rather than the head (`SNOC` is the reverse of `CONS`).
 
-<code>completeInduct_on `<i>term</i>`</code>
+<code>completeInduct_on &grave;<i>term</i>&grave;</code>
 : Begins strong/complete induction on the supplied natural number.
   In other words, the inductive hypothesis is over all numbers strictly less than the goal instance.
 
@@ -223,10 +223,10 @@ It is often useful to perform case splits over the course of a proof.
 `Cases`
 : Case splits on the first variable in a `∀`-quantified goal.
 
-<code>Cases_on `<i>term</i>`</code>
+<code>Cases_on &grave;<i>term</i>&grave;</code>
 : Case splits on the supplied term.
 
-<code>PairCases_on `<i>var</i>`</code>
+<code>PairCases_on &grave;<i>var</i>&grave;</code>
 : Given a variable `p` of a pair type, instantiates `p` to `(p0,p1,...,pn)`.
   This provides better naming than `Cases_on`, and requires fewer case splits for `n`-tuples where `n` is greater than 2.
 
@@ -255,29 +255,29 @@ It is often useful to perform case splits over the course of a proof.
 ## Subgoal management
 Maintainable and readable files require organised proofs - in particular, careful management of subgoals.
 
-<code><i>tactic1</i> >> <i>tactic2</i></code><br><code><i>tactic1</i> \\ <i>tactic2</i></code><br><code><i>tactic1</i> THEN <i>tactic2</i></code>
+<code><i>tactic1</i> >> <i>tactic2</i></code><br><code><i>tactic1</i> &bsol;&bsol; <i>tactic2</i></code><br><code><i>tactic1</i> THEN <i>tactic2</i></code>
 : Performs *`tactic1`* and then performs *`tactic2`* on all subgoals produced.
 
 <code><i>tactic1</i> >- <i>tactic2</i></code><br><code><i>tactic1</i> THEN1 <i>tactic2</i></code>
 : Performs *`tactic1`* and then uses *`tactic2`* to solve the first subgoal produced.
   This fails is the second tactic does not completely solve the subgoal.
 
-<code>`<i>term</i>` by <i>tactic</i></code>
+<code>&grave;<i>term</i>&grave; by <i>tactic</i></code>
 : Creates a new subgoal from the given term, and solves it with the given tactic.
   The proved subgoal is added as an assumption for the rest of the proof.
 
-<code>qsuff_tac `<i>term</i>`</code>
+<code>qsuff_tac &grave;<i>term</i>&grave;</code>
 : In some ways a dual of `by` above: attempts a "suffices by" proof.
   Adds the supplied term as an implication to the current goal, and adds the term itself as a new subgoal.
 
-<code>`<i>term</i>` suffices_by <i>tactic</i></code>
+<code>&grave;<i>term</i>&grave; suffices_by <i>tactic</i></code>
 : Like `qsuff_tac`, but solves the first subgoal (i.e. that the supplied term implies the goal) using the given tactic.
 
-<code><i>tactic1</i> >~ [`<i>pat</i>`s]</code>
+<code><i>tactic1</i> >~ [&grave;<i>pat</i>&grave;s]</code>
 : Performs *`tactic1`* and then searches for the first subgoal with subterms matching the supplied patterns.
   [Renames](#renaming-and-abbreviating) these subterms to match the patterns, and brings the goal into focus as the current goal.
 
-<code><i>tactic1</i> >>~ [`<i>pat</i>`s]</code>
+<code><i>tactic1</i> >>~ [&grave;<i>pat</i>&grave;s]</code>
 : Like `>~`, but can match/rename multiple goals and bring them all to the top of the goal-stack.
 
 <code>rpt <i>tactic</i></code>
@@ -314,10 +314,10 @@ In many cases, we may want to state exactly how the goal should be taken apart (
 : For a goal of the form `(A ==> B) ==> C`, splits into the two subgoals `A` and `B ==> C`.
   `impl_keep_tac` is a variant which keeps `A` as an assumption in the `B ==> C` subgoal.
 
-<code>qexists_tac `<i>term</i>`</code>
+<code>qexists_tac &grave;<i>term</i>&grave;</code>
 : Instantiates a top-level `∃` quantifer with the supplied term.
 
-<code>Q.REFINE_EXISTS_TAC `<i>term</i>`</code>
+<code>Q.REFINE_EXISTS_TAC &grave;<i>term</i>&grave;</code>
 : Refines a top-level `∃` quantifer using the supplied term - any free variables in the term become`∃`-quantified.
   For example, for a goal `∃ n : num. if n = 0 then P n else Q n`, applying ``Q.REFINE_EXISTS_TAC `SUC k` >> simp[]`` produces the goal `∃ k : num. Q (SUC k)` (where `SUC` is the successor function).
 
@@ -339,7 +339,7 @@ The latter usually have a `"_x_"` in their names.
 : Introduces the supplied theorem into the assumptions.
 
 <code>mp_tac <i>theorem</i></code>
-: Introduces the supplied theorem into the goal as an implication (i.e. transforms the `goal` into <code><i>theorem ==> goal</i></code>).
+: Introduces the supplied theorem into the goal as an implication (i.e. transforms the `goal` into <code><i>theorem</i> ==> goal</code>).
 
 <code>disch_then <i>thm_tactic</i></code>
 : Given a goal of the form `A ==> B`, strips off `A` (i.e. *discharges* it) and applies the supplied theorem-tactic to it.
@@ -353,11 +353,11 @@ The latter usually have a `"_x_"` in their names.
 <code>pop_assum <i>thm_tactic</i></code>
 : Removes the first/newest assumption and applies the theorem-tactic to it.
 
-<code>qpat_assum `<i>pat` thm_tactic</i></code><br><code>qpat_x_assum `<i>pat` thm_tactic</i></code>
+<code>qpat_assum &grave;<i>pat&grave; thm_tactic</i></code><br><code>qpat_x_assum &grave;<i>pat&grave; thm_tactic</i></code>
 : Attempts to find an assumption matching the supplied pattern and applies the theorem-tactic to it.
 
 <code>goal_term <i>term_tactic</i></code>
-: Given *`fun : term -> tactic`*, applies *`fun`* to the current goal (i.e. a `term`).
+: Given <code><i>fun</i> : term -> tactic</code>, applies *`fun`* to the current goal (i.e. a `term`).
   This is useful for programmatically selecting/specialising tactics based on the goal.
 
 <code>goal_assum <i>thm_tactic</i></code>
@@ -391,10 +391,10 @@ In some cases, it is useful to generalise a goal in order to use a suitable indu
 : Like `irule`, but carries out higher-order matching and does not attempt to convert the input theorem.
   Wherever possible, `irule` should be used - however when the goal itself is `∀`-quantified, it may be necessary to use `ho_match_mp_tac`.
 
-<code>qspec_then `<i>tm` thm_tactic thm</i></code>
+<code>qspec_then &grave;<i>tm&grave; thm_tactic thm</i></code>
 : Instantiates the supplied (`∀`-quantified) theorem with the given term, and applies the theorem-tactic to the result.
 
-<code>qspecl_then [`<i>tm`s] thm_tactic thm</i></code>
+<code>qspecl_then [&grave;<i>tm&grave;s] thm_tactic thm</i></code>
 : Like `qspec_then`, but instantiates multiple `∀`-quantified variables.
 
 <code>imp_res_tac <i>theorem</i></code>
@@ -406,7 +406,7 @@ In some cases, it is useful to generalise a goal in order to use a suitable indu
 : Like `imp_res_tac`, but resolves all assumptions with each other (it takes no input theorem).
   This can easily cause an explosion in the number of assumptions.
 
-<code>qid_spec_tac <i>variable</i></code>
+<code>qid_spec_tac &grave;<i>variable</i>&grave;</code>
 : Generalises the supplied variable in the goal (i.e. introduces a `∀` quantifier).
 
 
@@ -414,10 +414,10 @@ In some cases, it is useful to generalise a goal in order to use a suitable indu
 There are positional variants of `irule` and `drule`.
 
 <code>irule_at <i>position theorem</i></code>
-: Applies <code>irule <i>theorem</i></code> within the goal, matching the conclusion at the position given by <code><i>position</i></code>.
+: Applies <code>irule <i>theorem</i></code> within the goal, matching the conclusion at the position given by *`position`*.
 
 <code>drule_at <i>position theorem</i></code>
-: Applies <code>drule <i>theorem</i></code>, but attempts to match/instantiate the conjunct given by <code><i>position</i></code>.
+: Applies <code>drule <i>theorem</i></code>, but attempts to match/instantiate the conjunct given by *`position`*.
 
 <br>
 The <code><i>position</i></code> is expressed as a value of type `match_position`, with values and meanings:
@@ -425,11 +425,11 @@ The <code><i>position</i></code> is expressed as a value of type `match_position
 `Any`
 : Any position which succeeds.
 
-<code>Pat `<i>pattern</i>`</code>
+<code>Pat &grave;<i>pattern</i>&grave;</code>
 : Any position which matches the pattern.
 
 <code>Pos <i>fun</i></code>
-: The position given by applying the supplied function (where `fun : term list -> term`) to the list of conjuncts.
+: The position given by applying the supplied function (where <code><i>fun</i> : term list -> term</code>) to the list of conjuncts.
   `Pos hd`, `Pos last`, and <code>Pos $ el <i>integer</i></code> are common uses.
 
 `Concl`
@@ -449,22 +449,22 @@ Small changes to proofs can change variable naming and large expression structur
 Both are therefore bad style.
 Instead, we can rename variables appropriately, and abbreviate large terms.
 
-<code>rename1 `<i>pattern</i>`</code>
+<code>rename1 &grave;<i>pattern</i>&grave;</code>
 : Matches the pattern against a subterm in the goal or assumptions, and renames the subterm to match the pattern.
   For example, ``rename1 `n + _ <= foo` `` renames `a + b <= c + d` into `n + b <= foo`.
   Note that we have lost information here on the RHS.
 
-<code>qmatch_goalsub_abbrev_tac `<i>pattern</i>`</code>
+<code>qmatch_goalsub_abbrev_tac &grave;<i>pattern</i>&grave;</code>
 : Matches the pattern to a subterm in the goal, abbreviating the matching subterm to fit the pattern.
   Unlike renaming, abbreviating preserves information - assumptions are introduced which keep track of the abbreviations.
 
-<code>qmatch_asmsub_abbrev_tac `<i>pattern</i>`</code>
+<code>qmatch_asmsub_abbrev_tac &grave;<i>pattern</i>&grave;</code>
 : Like `qmatch_goalsub_abbrev_tac`, but looks for matches in the assumptions only.
 
-<code>qabbrev_tac `<i>var = term</i>`</code>
+<code>qabbrev_tac &grave;<i>var = term</i>&grave;</code>
 : Abbreviates an exact given term to the supplied variable.
 
-<code>qpat_abbrev_tac `<i>var = pattern</i>`</code>
+<code>qpat_abbrev_tac &grave;<i>var = pattern</i>&grave;</code>
 : Matches the pattern to a subterm of the goal, and abbreviates the matching subterm to the supplied variable.
 
 `LET_ELIM_TAC`
@@ -473,18 +473,18 @@ Instead, we can rename variables appropriately, and abbreviate large terms.
 `unabbrev_all_tac`
 : Unabbreviates all existing abbreviations.
 
-<code>Abbr `<i>var</i>`</code>
+<code>Abbr &grave;<i>var</i>&grave;</code>
 : Produces a rewrite theorem which unabbreviates the supplied variable.
   For example, if `x` is an abbreviation in the goal-state, using ``simp[Abbr `x`]`` will unabbreviate `x` in the goal.
 
-<code>qx_gen_tac `<i>var</i>`</code>
+<code>qx_gen_tac &grave;<i>var</i>&grave;</code>
 : Like `gen_tac`, but specialises the `∀`-quantified variable using the given name.
 
-<code>qx_choose_then `<i>var</i>` <i>thm_tactic thm</i></code>
+<code>qx_choose_then &grave;<i>var</i>&grave; <i>thm_tactic thm</i></code>
 : Takes the theorem supplied, which should be `∃`-quantified, and "chooses" the witness for the `∃` quantification to be the supplied variable.
   Processes the result using the supplied theorem tactic (often `mp_tac` or `assume_tac`).
 
-<code>tmCases_on `<i>tm</i>` ["<i>string</i>"s]</code>
+<code>tmCases_on &grave;<i>tm</i>&grave; ["<i>string</i>"s]</code>
 : Like `Cases_on`, but allows naming of introduced variables.
   Each string in the list corresponds to a case, and multiple names are separated by a space.
   For example, ``tmCases_on `l` ["", "head tail"]`` performs a case split on list `l`, naming the `head` and `tail` appropriately in the non-empty list case.
@@ -524,4 +524,4 @@ Some patterns arise very often in proofs.
     Often this is due to a type mismatch - i.e. your assumption involves more general types than your goal.
     If this is the case, you cannot instantiate type variables once introduced into your goal-state for soundness reasons, so you must instead type-instantiate the assumption when it is introduced.
     You can use `INST_TYPE` for this, for example:<br>
-    <code>assume_tac $ INST_TYPE [``:'a`` |-> ``:num``] listTheory.MAP</code>
+    <code>assume_tac $ INST_TYPE [&grave;&grave;:'a&grave;&grave; |-> &grave;&grave;:num&grave;&grave;] listTheory.MAP</code>
