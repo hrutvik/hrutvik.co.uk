@@ -7,6 +7,9 @@ permalink: /hol4-tactic-cheatsheet/
 *Adapted from [Magnus Myreen](http://www.cse.chalmers.se/~myreen/)'s [cheatsheet](http://sange.fi/~magnus/cheatsheet.txt).*
 *See also [Arve Gengelbach](https://user.it.uu.se/~arvge836/)'s [tips and tricks](https://user.it.uu.se/~arvge836/holtactics.html).*
 
+This cheatsheet has been ported to the [HOL4 website](https://hol-theorem-prover.org/cheatsheet.html), with its source maintained in the [HOL4 GitHub repository](https://github.com/HOL-Theorem-Prover/HOL/blob/develop/Manual/Cheatsheet/cheatsheet.md).
+Contributions welcome!
+
 **Table of contents**
 * TOC
 {:toc}
