@@ -487,10 +487,10 @@ Instead, we can rename variables appropriately, and abbreviate large terms.
 : Takes the theorem supplied, which should be `∃`-quantified, and "chooses" the witness for the `∃` quantification to be the supplied variable.
   Processes the result using the supplied theorem tactic (often `mp_tac` or `assume_tac`).
 
-<code>tmCases_on &grave;<i>tm</i>&grave; ["<i>string</i>"s]</code>
+<code>namedCases_on &grave;<i>tm</i>&grave; ["<i>string</i>"s]</code>
 : Like `Cases_on`, but allows naming of introduced variables.
   Each string in the list corresponds to a case, and multiple names are separated by a space.
-  For example, ``tmCases_on `l` ["", "head tail"]`` performs a case split on list `l`, naming the `head` and `tail` appropriately in the non-empty list case.
+  For example, ``namedCases_on `l` ["", "head tail"]`` performs a case split on list `l`, naming the `head` and `tail` appropriately in the non-empty list case.
 
 
 ## Examples and common patterns
