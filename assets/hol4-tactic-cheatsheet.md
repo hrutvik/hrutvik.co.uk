@@ -216,6 +216,11 @@ Many proofs rely on induction, and there are several ways to induct in HOL4.
 : Begins strong/complete induction on the supplied natural number.
   In other words, the inductive hypothesis is over all numbers strictly less than the goal instance.
 
+<code>measureInduct_on &grave;<i>term</i>&grave;</code>
+: Begins strong/complete induction using the supplied measure.
+  This should be in the form of a measure function (one which returns a natural number) applied to an input variable which is currently free in the goal.
+  For example, <code>measureInduct_on &grave;LENGTH l&grave;</code> begins induction over the length of the list `l` from the current goal.
+
 <code>recInduct <i>theorem</i></code><br><code>ho_match_mp_tac <i>theorem</i></code>
 : Induction using the supplied theorem, which usually arises from definition of a recursive function or an inductive relation.
 
