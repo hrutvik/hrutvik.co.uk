@@ -3,11 +3,11 @@ layout: home
 title: About me
 ---
 
-I am a second-year PhD student at the [University of Kent](https://www.kent.ac.uk/computing), supervised by [Scott Owens](https://www.kent.ac.uk/computing/people/honorary-and-emeritus-staff) (now at Facebook) and [Olaf Chitil](https://www.kent.ac.uk/computing/people/3135/chitil-olaf).
+I am a third-year PhD student at the [University of Kent](https://www.kent.ac.uk/computing), supervised by [Olaf Chitil](https://www.kent.ac.uk/computing/people/3135/chitil-olaf) and [Scott Owens](https://www.kent.ac.uk/computing/people/honorary-and-emeritus-staff) (now at Facebook).
 
 ## News
 
-- **Dec 2020**: talks on my current work.  
+- **Dec 2020**: talks on some of my work.  
   *I gave talks to [my research group](https://research.kent.ac.uk/programming-languages-systems/) and to [CakeML](https://cakeml.org/) developers.*
   *[Contact me](mailto:hk324@kent.ac.uk) if you would like to see a recording.*
 

@@ -8,8 +8,20 @@ I study **programming languages** and **formal verification** via **interactive 
 
 My focus is [CakeML](https://cakeml.org): an open-source, ML-like programming language, verified compiler, and proof ecosystem.
 The CakeML language, semantics, and compiler algorithm are all specified in higher-order logic (HOL), using the interactive theorem-prover [HOL4](https://hol-theorem-prover.org).
-This allows both end-to-end verification of the compiler, and bootstrapping within the logic.
+This allows both end-to-end verification of the compiler, and [bootstrapping](http://www.cse.chalmers.se/~myreen/cpp2021-bootstrap-myreen.pdf) within the logic.
 
+***Project:*** *Building Verified Applications in CakeML*, funded by the [UK Research Institute in Verified Trustworthy Software Systems](https://vetss.org.uk/) (VeTSS).
+
+<br>
+
+**On this page:**
+* **[Publications](#publications)**
+* **[PureCake](#purecake)**
+* **[Verifying Arm ISA models](#verifying-arm-isa-models)**
+* **[Semantic type soundness for CakeML](#semantic-type-soundness-for-cakeml)**
+* **[Other work](#other-work)**
+
+<br>
 
 ## Publications
 
@@ -17,14 +29,92 @@ This allows both end-to-end verification of the compiler, and bootstrapping with
   Oskar Abrahamsson, Son Ho, ***Hrutvik Kanabar***, Ramana Kumar, Magnus O. Myreen, Michael Norrish, Yong Kiam Tan.  
   [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817), 2020, Springer.
 
+<br><br>
 
-## My project
+## PureCake
 
-My project is titled "*Building Verified Applications in [CakeML](https://cakeml.org/)*" and is funded by the [UK Research Institute in Verified Trustworthy Software Systems](https://vetss.org.uk/) (VeTSS).
+### Higher-level programming languages
+In recent years, the programming language community has seen an uptake of high-level programming languages which offer stronger static guarantees to the programmer.
+Languages such as [Rust](https://www.rust-lang.org/), [Hack](https://hacklang.org/), and [Go](https://golang.org/) have received strong support from industry (Mozilla, Facebook, and Google respectively).
+As such guarantees become stronger, it becomes harder to ensure they are enforced by the language ecosystems - the smallest bug can introduce unexpected issues in user code.
 
-***I gave a talk on my current work in Dec 2020 - [contact me](mailto:hk324@kent.ac.uk) if you would like to see a recording.***
 
-As the CakeML project matures, I aim to create practical techniques for writing useful, verified applications in CakeML.
+### Purity and laziness
+These two particular features of interest are perhaps [best known](https://wiki.haskell.org/Why_Haskell_matters) due to [Haskell](https://www.haskell.org/).
+
+*Purity* refers to a lack of side-effects (such as reading/writing to a set of global variables).
+Side effects are difficult to reason about, so lack of purity leads to many bugs.
+As a result Haskell largely eliminates side-effects - though fortunately users can still produce effectful computations using [monads](https://wiki.haskell.org/All_About_Monads).
+Purity leads to *referential transparency*: the idea that any expression in a program can be replaced with its definition, without changing the behaviour of that program.
+In other words, the behaviour of any given expression depends only on its inputs.
+
+Referential transparency allows expressions to be evaluated in any order.
+Haskell leverages this to be *non-strict* (or *lazy*): no expression is evaluated until it has to be.
+This prevents unnecessary divergence in a program - only values that are needed will be computed.
+This is sometimes viewed as another form of purity: according to some, termination is a side-effect!
+
+
+### Our work
+I am collaborating with several other CakeML developers to develop PureCake: a language which brings the end-to-end guarantees of CakeML to the pure, lazy, functional programming world.
+
+**We are developing the following features for PureCake:**
+- Haskell-like, indentation-sensitive syntax (using Parsing Expression Grammars).
+- Language features similar to [GHC Core](https://www.stephendiehl.com/posts/ghc_03.html).
+- Language semantics built on [interaction trees](https://dl.acm.org/doi/10.1145/3371119), to model FFI calls.
+- Sound, [constraint-based](http://www.cs.uu.nl/research/techreps/repo/CS-2002/2002-031.pdf) type inference.
+  Borrowing from Haskell, this will delineate effectful computations using a monad type (permitting state, exceptions, and FFI calls).
+- Equational theory based on [Howe's method](https://www.cl.cam.ac.uk/~amp12/papers/howmho/howmho.pdf) and proved sound/complete with respect to contextual equivalence.
+  This allows us to prove equalities between expressions, validating referential transparency.
+- End-to-end verified, optimising compiler.
+  PureCake compiles to CakeML, leveraging the existing CakeML compiler as a backend.
+  We hope to illustrate how CakeML can be used as a common backend for verified compilation - in the same way that [LLVM](https://llvm.org/) is targeted by many languages.
+
+<br><br>
+
+## Verifying Arm ISA models
+
+Several key proofs rely on formal models of instruction set architectures (ISAs) to provide a reference semantics.
+For example, CakeML's powerful end-to-end correctness result relies on such a model for each of its compilation targets.
+Another example is the [sel4 project](https://sel4.systems/), which has created a verified operating system microkernel, proving that source C code enforces isolation between system components and processes.
+The project extends its guarantees down the the compiled binary using *translation validation*: sel4 is compiled using an off-the-shelf compiler, and automated SMT proves equivalent the semantics of the original C code and the compiled target code, according to the ISA model.
+
+
+### L3
+
+[L3](https://acjf3.github.io/l3/index.html) is an architecture specification language created by [Anthony Fox](https://acjf3.github.io/), and is state of the art in formalising ISA models - including those used in CakeML/seL4.
+It can be thought of as a DSL for ISA specification: L3 provides features to streamline specification writing, and generates clean definitions and useful automation in the interactive theorem-provers Isabelle/HOL and HOL4 (as well as executable SML for testing).
+
+The [canonical L3 Arm models](https://github.com/HOL-Theorem-Prover/HOL/tree/master/examples/l3-machine-code) are hand-written - though they are well-validated with thorough testing, there is still no formal link to Arm specifications.
+They also selectively abstract over the ISA in the interest of streamlining theorem-proving.
+We would like to advance the state of the art by using more complete models, derived systematically from Arm specifications.
+
+
+### ASL and Sail
+
+[ASL](https://alastairreid.github.io/specification_languages/) is the Arm-internal architecture specification language - it began as informal pseudocode for concise human-readable documentation, but has since become a well-specified language used extensively within Arm.
+Arm architecture specifications are [now released](https://alastairreid.github.io/ARM-v8a-xml-release/) with machine-executable, ASL documentation, permitting faithful specification and testing.
+
+The [Sail](https://www.cl.cam.ac.uk/~pes20/sail/) language ([REMS project](https://www.cl.cam.ac.uk/~pes20/rems/), University of Cambridge) is another architecture-specification language.
+A key aim of the Sail project is to translate ASL to Sail automatically, allowing ASL specifications to be used with Sail's wider ecosystem.
+In particular, Sail models can be translated to various backends: executable code for simulation in OCaml and C, and the interactive theorem-provers Coq, Isabelle/HOL, and HOL4.
+These latter extractions allow us to reason about the Arm ISA formally in far more detail than ever before.
+
+
+### Strengthening assurances in CakeML and sel4
+
+Replacing the existing L3 Arm models used in CakeML and sel4 with their ASL-derived, Sail-translated versions would strengthen the results of the two projects greatly.
+However, these ASL-derived models are extremely complex, and not well-suited to interactive proof.
+
+Instead, we can prove that the L3-derived models simulate the ASL-derived ones, effectively using the L3 models as stepping-stones.
+This links the two models formally and increases assurances in the two projects, but avoids the complexity of repeating arduous proofs over a more complex model.
+
+<br><br>
+
+## Semantic type soundness for CakeML
+
+***I gave a talk on this work in Dec 2020 - [contact me](mailto:hk324@kent.ac.uk) if you would like to see a recording.***
+
+As the CakeML project matures, my project aims to create practical techniques for writing useful, verified applications in CakeML.
 I am particularly interested in improving performance in imperative compiler benchmarks, without compromising the guarantees provided by the CakeML ecosystem -- currently, we suffer as we cannot straightforwardly use array accesses which are not bounds-checked.
 This is due to the formulation of our [compiler correctness result](#compiler-correctness-in-cakeml).
 
@@ -48,7 +138,7 @@ We would like a trade-off between these methods, so that we can combine the comp
 We believe [semantic type soundness](#semantic-type-soundness-for-cakeml) holds the key.
 
 
-### Semantic type soundness for CakeML
+### What is semantic type soundness?
 
 My current aim is to produce a semantic type soundness result for CakeML.
 This would permit reasoning about programs that are *safe to use* as if they have a certain type, but are not *syntactically* typeable.
@@ -61,7 +151,7 @@ Ideally, our notion of semantic typing could integrate with the existing CakeML 
 This would permit the re-use of existing proofs in these frameworks to derive semantic typing results.
 
 
-#### Uses in CakeML
+### Uses in CakeML
 
 - **Fast, safe, imperative libraries.**  
   We can improve imperative compiler benchmarks by safely encapsulating inherently *unsafe* features (such as array accesses which are not bounds-checked).

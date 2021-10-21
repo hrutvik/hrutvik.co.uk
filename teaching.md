@@ -6,8 +6,8 @@ permalink: /teaching/
 
 ### I am currently leading seminars in:
 
-- **[Functional Programming.](https://www.kent.ac.uk/courses/modules/module/CO545)**
-  Second year course - Haskell and Erlang, language semantics.
+- **[Theory of Computing.](https://www.kent.ac.uk/courses/modules/module/CO519)**
+  Second year course - logic and proof, regular languages, CFGs, computability.
 
 ### I have previously led seminars in:
 
@@ -21,6 +21,8 @@ permalink: /teaching/
   Second year course - logic and proof, regular languages, CFGs, computability.
 - **[Programming Languages: Application and Design.](https://www.kent.ac.uk/courses/modules/module/CO663)**
   Third year course - programming language design and its trade-offs.
+- **[Functional Programming.](https://www.kent.ac.uk/courses/modules/module/CO545)**
+  Second year course - Haskell and Erlang, language semantics.
 
 ## Other related activities
 
