@@ -18,8 +18,12 @@ I am a second-year PhD student at the [University of Kent](https://www.kent.ac.u
   *I worked with [Anthony Fox](https://acjf3.github.io/) in the security research group, investigating the [Sail](https://www.cl.cam.ac.uk/~pes20/sail/) language ecosystem and its applications in formal reasoning about the semantics of the Arm instruction set.*
   *In particular, I used the [HOL4](https://hol-theorem-prover.org/) interactive theorem-prover to reason in the context of [CakeML](https://cakeml.org/).*
 
-- **Jan 2020:** [POPL 2020 Student Research Competition](https://popl20.sigplan.org/track/POPL-2020-Student-Research-Competition).  
-  *I placed second. This involved three rounds: an [extended abstract](/assets/pdf/popl20-src/VerifiedEfficientLibrariesForCakeML.pdf), a [poster](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-poster.pdf), and a [presentation](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-presentation.pdf).*
+- **Jan 2020:** POPL 2020 [Student Research Competition](https://popl20.sigplan.org/track/POPL-2020-Student-Research-Competition) and volunteering.  
+  *I placed second in the former. This involved three rounds: an [extended abstract](/assets/pdf/popl20-src/VerifiedEfficientLibrariesForCakeML.pdf), a [poster](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-poster.pdf), and a [presentation](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-presentation.pdf).*  
+  *I was also a [Student Volunteer](https://popl20.sigplan.org/track/POPL-2020-student-volunteers).*
+
+- **Aug 2019:** [PLMW @ ICFP 2019](https://icfp19.sigplan.org/home/PLMW-ICFP-2019).  
+  *I was funded to attend the Programming Languages Mentoring Workshop (PLMW) at ICFP 2019.*
 
 - **Apr 2019:** [paper](https://rdcu.be/cdUr7) submission.  
   *I submitted to the [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817) with several other CakeML developers.*
