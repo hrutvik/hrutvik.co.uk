@@ -4,7 +4,11 @@ layout: default
 
 <div class="leftbar">
   <img src="assets/img/face.jpg" alt="Hrutvik Kanabar" />
-  <p class="view"><a href="{{ site.email | prepend: 'mailto:'}}">Email</a> &middot; <a href="{{ site.github.owner_url }}">GitHub</a></p>
+  <p class="view">
+    <a href="{{ site.email | prepend: 'mailto:'}}"><img src="/assets/svg/email.svg" class="icon"></a>
+    <a href="{{ site.github.owner_url }}"><img src="/assets/svg/github.svg" class="icon"></a>
+    <a href="{{ site.orcid | prepend: 'https://orcid.org/' }}"><img src="/assets/svg/orcid.svg" class="icon"></a>
+  </p>
 </div>
 
 <div class="rightbar">
