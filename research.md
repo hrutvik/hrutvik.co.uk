@@ -20,6 +20,7 @@ This allows both end-to-end verification of the compiler, and [bootstrapping](ht
 * **[Verifying Arm ISA models](#verifying-arm-isa-models)**
 * **[Semantic type soundness for CakeML](#semantic-type-soundness-for-cakeml)**
 * **[Other work](#other-work)**
+  * **[Translation from higher-order logic to stateful CakeML](#translation-from-higher-order-logic-to-stateful-cakeml)**
 
 <br>
 
@@ -188,7 +189,7 @@ This would permit the re-use of existing proofs in these frameworks to derive se
 
 ### Translation from higher-order logic to stateful CakeML
 
-*This work has been [published](#publications).*
+***This work has been [published](#publications).***
 
 I worked with [Oskar Abrahamsson](https://www.chalmers.se/en/staff/Pages/oskar-abrahamsson.aspx) and other developers to improve CakeML's *[monadic translator](https://cakeml.org/ijcar18.pdf)*.
 This machinery augments CakeML's [pure translator](https://cakeml.org/jfp14.pdf), translating HOL functions written in a state-and-exception monad to stateful CakeML.
