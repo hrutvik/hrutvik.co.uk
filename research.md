@@ -26,10 +26,7 @@ This allows both end-to-end verification of the compiler, and [bootstrapping](ht
 
 ## Publications
 
-- **[Proof-Producing Synthesis of CakeML from Monadic HOL Functions](https://rdcu.be/cdUr7).**  
-  Oskar Abrahamsson, Son Ho, ***Hrutvik Kanabar***, Ramana Kumar, Magnus O. Myreen, Michael Norrish, Yong Kiam Tan.  
-  [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817), 2020, Springer.
-
+{%- include publications.html -%}
 <br><br>
 
 ## PureCake

@@ -71,6 +71,24 @@ img {
 }
 
 /**
+ * Block quotes
+ */
+blockquote {
+  color: $brand-color;
+  border-left: 4px solid $brand-color-light;
+  padding-left: $spacing-unit / 2;
+  font-style: italic;
+
+  > :last-child {
+    margin-bottom: 0;
+  }
+
+  i, em {
+    font-style: normal;
+  }
+}
+
+/**
  * Code formatting
  */
 pre, code {
@@ -166,5 +184,30 @@ dd {
 @include media-query ($on-medium) {
   body {
     word-wrap: break-word;
+  }
+}
+
+.pub-details {
+  display: inline;
+
+  &[open] {
+    display: list-item;
+    list-style-type: none;
+  }
+
+  & > summary {
+    display: inline;
+    margin-right: 1ex;
+    cursor: pointer;
+    list-style: none;
+    color: $link-color-light;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      font-weight: bold;
+    }
   }
 }
