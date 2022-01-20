@@ -4,11 +4,6 @@ title: Teaching
 permalink: /teaching/
 ---
 
-### I am currently leading seminars in:
-
-- **[Theory of Computing.](https://www.kent.ac.uk/courses/modules/module/CO519)**
-  Second year course - logic and proof, regular languages, CFGs, computability.
-
 ### I have previously led seminars in:
 
 - **[Foundations of Computing.](https://www.kent.ac.uk/courses/modules/module/CO322)**
@@ -18,7 +13,7 @@ permalink: /teaching/
 - **[Algorithms, Correctness and Efficiency.](https://www.kent.ac.uk/courses/modules/module/CO518)**
   Second year course - data structures, sorting, graphs, big-O.
 - **[Theory of Computing.](https://www.kent.ac.uk/courses/modules/module/CO519)**
-  Second year course - logic and proof, regular languages, CFGs, computability.
+  Second year course - logic and proof, formal languages, computability.
 - **[Programming Languages: Application and Design.](https://www.kent.ac.uk/courses/modules/module/CO663)**
   Third year course - programming language design and its trade-offs.
 - **[Functional Programming.](https://www.kent.ac.uk/courses/modules/module/CO545)**
