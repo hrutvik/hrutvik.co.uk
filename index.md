@@ -7,6 +7,9 @@ I am a third-year PhD student at the [University of Kent](https://www.kent.ac.uk
 
 ## News
 
+- Feb 2022 --- **[Paper](/assets/pdf/itp22.pdf) submission**  
+  *I submitted to [Interactive Theorem Proving (ITP)](https://itpconference.github.io/ITP22/), building on my Arm internship -- see [here](/research.md/#verifying-arm-isa-models) for an overview.*
+
 - Jul - Oct 2020 --- **Internship at [Facebook](https://about.fb.com/)**  
   *I worked with Catherine Gasnier in the [Hack](https://hacklang.org/) London team, improving type-inference for Hack by generating constraints on method invocations.*
 

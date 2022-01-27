@@ -1,3 +1,33 @@
+@inproceedings{ITP2022,
+  author    = {Hrutvik Kanabar and
+               Anthony C. J. Fox and
+               Magnus O. Myreen},
+  title     = {Taming an Authoritative {Armv8} {ISA} Specification:
+               {L3} Validation and {CakeML} Compiler Verification},
+  notes     = {Under submission},
+  booktitle = {Interactive Theorem Proving ({ITP})},
+  series    = {LIPIcs},
+  publisher = {Schloss Dagstuhl - Leibniz-Zentrum f{\"{u}}r Informatik},
+  year      = {2022},
+  url       = {https://hrutvik.co.uk/assets/pdf/itp22.pdf},
+  abstract  = {Machine-readable specifications for the Armv8 instruction set
+               architecture have become publicly available as part of Arm's release
+               processes, providing an official and unambiguous source of truth for
+               the semantics of Arm instructions. To date, compiler and machine code
+               verification efforts have made use of unofficial theorem proving
+               friendly specifications of Armv8, e.g. CakeML uses an L3-based
+               specification. The validity of these verification efforts hinges upon
+               their unofficial ISA specifications being valid with respect to the
+               official Arm specification.
+
+               Leveraging the Sail language ecosystem, we bridge this validation gap by
+               formally verifying that an L3-based specification simulates the official
+               Arm specification using the HOL4 interactive theorem prover. We exercise
+               this simulation by proving a novel compiler correctness result for CakeML
+               with respect to Arm's official specification of the Armv8.6 A-class
+               instruction set.}
+}
+
 @article{JAR2020,
   author    = {Oskar Abrahamsson and
                Son Ho and
