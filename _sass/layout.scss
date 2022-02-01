@@ -187,28 +187,41 @@ dd {
   }
 }
 
-.pub-details {
-  display: inline;
+.abstract-wrap, .bibtex-wrap {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.75s ease;
+}
 
-  &[open] {
-    display: list-item;
-    list-style-type: none;
+.abstract-collapse:checked ~ .abstract-wrap,
+.bibtex-collapse:checked ~ .bibtex-wrap {
+  max-height: 600px;
+  margin-bottom: 1em;
+  overflow: scroll;
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
   }
+}
 
-  & > summary {
+.bibtexentry {
+  label {
     display: inline;
     margin-right: 1ex;
     cursor: pointer;
     list-style: none;
     color: $link-color-light;
 
-    &::-webkit-details-marker {
-      display: none;
-    }
-
     &:hover {
       font-weight: bold;
     }
+  }
+
+  input:checked + label {
+    font-weight: bold;
   }
 }
 
