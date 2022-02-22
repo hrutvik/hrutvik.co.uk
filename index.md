@@ -7,6 +7,12 @@ I am a third-year PhD student at the [University of Kent](https://www.kent.ac.uk
 
 ## News
 
+- Aug - Nov 2022 --- **Internship at [Google](https://about.google/)**  
+  *I will be working with [Marco Elver](https://www.marcoelver.com/) on the CoreDev Foundations Munich team, improving [syzkaller](https://github.com/google/syzkaller) fuzzing for filesystems.*
+
+- May - Jul 2022 --- **Internship at [Facebook](https://about.fb.com/)**  
+  *I will be joining the [Infer](https://fbinfer.com/) London team.*
+
 - Feb 2022 --- **[Paper](/assets/pdf/itp22.pdf) submission**  
   *I submitted to [Interactive Theorem Proving (ITP)](https://itpconference.github.io/ITP22/), building on my Arm internship -- see [here](/research.md/#verifying-arm-isa-models) for an overview.*
 
