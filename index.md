@@ -13,7 +13,7 @@ I am a third-year PhD student at the [University of Kent](https://www.kent.ac.uk
 - May - Jul 2022 --- **Internship at [Facebook](https://about.fb.com/)**  
   *I will be joining the [Infer](https://fbinfer.com/) London team.*
 
-- Feb 2022 --- **[Paper](/assets/pdf/itp22.pdf) submission**  
+- Feb 2022 --- **[Paper](https://doi.org/10.4230/LIPIcs.ITP.2022.20) submission**  
   *I submitted to [Interactive Theorem Proving (ITP)](https://itpconference.github.io/ITP22/), building on my Arm internship -- see [here](/research.md/#verifying-arm-isa-models) for an overview.*
 
 - Jul - Oct 2020 --- **Internship at [Facebook](https://about.fb.com/)**  

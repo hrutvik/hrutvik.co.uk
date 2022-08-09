@@ -71,7 +71,7 @@ I am collaborating with several other CakeML developers to develop PureCake: a l
 
 ## Verifying Arm ISA models
 
-***This work has been [submitted for publication](#publications).***
+***This work has been [published](#publications).***
 
 Several key proofs rely on formal models of instruction set architectures (ISAs) to provide a reference semantics.
 For example, CakeML's powerful end-to-end correctness result relies on such a model for each of its compilation targets.
