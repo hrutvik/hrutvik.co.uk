@@ -3,7 +3,7 @@ layout: home
 title: About me
 ---
 
-I am a third-year PhD student at the [University of Kent](https://www.kent.ac.uk/computing), supervised by [Olaf Chitil](https://www.kent.ac.uk/computing/people/3135/chitil-olaf) and [Scott Owens](https://www.kent.ac.uk/computing/people/honorary-and-emeritus-staff) (now at Facebook).
+I am a fourth-year PhD student at the [University of Kent](https://www.kent.ac.uk/computing), supervised by [Olaf Chitil](https://www.kent.ac.uk/computing/people/3135/chitil-olaf) (planning/dissertation) and [Scott Owens](https://www.kent.ac.uk/computing/people/honorary-and-emeritus-staff) (at Facebook since late 2019).
 
 ## News
 
@@ -36,7 +36,3 @@ In my first year I read [Natural Sciences](https://www.undergraduate.study.cam.a
 My Director of Studies during these last two years was [Tim Griffin](https://www.cl.cam.ac.uk/~tgg22/).
 
 You can also find a short CV [here](/assets/pdf/Hrutvik_Kanabar_CV.pdf).
-
-## Other interests
-
-I am a coach for [University of Kent Rowing Club](https://kentrowing.co.uk).

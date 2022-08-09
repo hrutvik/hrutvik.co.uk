@@ -26,6 +26,6 @@ permalink: /teaching/
 - In the summer of 2017, I took a research placement at the [Rainbow Research Group, University of Cambridge](https://www.cl.cam.ac.uk/research/rainbow/).
   Working with [Rafał Mantiuk](https://www.cl.cam.ac.uk/~rkm38/), I created Java-based coursework for a first-year graphics course, making use of automated assessment in a virtual learning environment (VLE).
 
-- Since around 2015, I have regularly coached both beginner and experienced rowing crews - previously at [King's College Boat Club, Cambridge](https://www.kingsboatclub.com/) and currently at [University of Kent Rowing Club](https://kentrowing.co.uk).
+- I have previously coached both beginner and experienced rowing crews regularly - at [King's College Boat Club, Cambridge](https://www.kingsboatclub.com/) and at [University of Kent Rowing Club](https://kentrowing.co.uk).
 
 - In 2017, I was a reader at [Carols from King's](https://www.bbc.co.uk/programmes/b09kl5nx), broadcast by BBC Two on Christmas Eve.
