@@ -7,17 +7,20 @@ I am a fourth-year PhD student at the [University of Kent](https://www.kent.ac.u
 
 ## News
 
-- Aug - Nov 2022 --- **Internship at [Google](https://about.google/)**  
-  *I will be working with [Marco Elver](https://www.marcoelver.com/) on the CoreDev Foundations Munich team, improving [syzkaller](https://github.com/google/syzkaller) fuzzing for filesystems.*
+- Aug - Nov 2022 --- **Internship at [Google](https://about.google/)**
+  [*[open source]*](https://github.com/google/syzkaller/commits?author=hrutvik)  
+  *I will be working with [Marco Elver](https://www.marcoelver.com/) and [Aleksandr Nogikh](https://github.com/a-nogikh) on the Kernel Dynamic Tools team in Munich, improving [syzkaller](https://github.com/google/syzkaller) fuzzing for filesystems.*
 
-- May - Jul 2022 --- **Internship at [Facebook](https://about.fb.com/)**  
-  *I will be joining the [Infer](https://fbinfer.com/) London team.*
+- May - Jul 2022 --- **Internship at [Meta](https://about.fb.com/)**
+  [*[open source]*](https://github.com/facebook/infer/commits?author=hrutvik)  
+  *I worked with [Dulma Churchill](https://github.com/dulmarod) in the [Infer](https://fbinfer.com/) London team, improving Infer's Pulse taint analysis.*
 
 - Feb 2022 --- **[Paper](https://doi.org/10.4230/LIPIcs.ITP.2022.20) submission**  
   *I submitted to [Interactive Theorem Proving (ITP)](https://itpconference.github.io/ITP22/), building on my Arm internship -- see [here](/research.md/#verifying-arm-isa-models) for an overview.*
 
-- Jul - Oct 2020 --- **Internship at [Facebook](https://about.fb.com/)**  
-  *I worked with Catherine Gasnier in the [Hack](https://hacklang.org/) London team, improving type-inference for Hack by generating constraints on method invocations.*
+- Jul - Oct 2020 --- **Internship at [Facebook](https://about.fb.com/)**
+  [*[open source]*](https://github.com/facebook/hhvm/commits?author=hrutvik)  
+  *I worked with [Catherine Gasnier](https://github.com/CatherineGasnier) in the [Hack](https://hacklang.org/) London team, improving type-inference for Hack by generating constraints on method invocations.*
 
 - Apr - Jul 2020 --- **Internship at [Arm Ltd](https://www.arm.com/)**  
   *I worked with [Anthony Fox](https://acjf3.github.io/) in the security research group, investigating the [Sail](https://www.cl.cam.ac.uk/~pes20/sail/) language ecosystem and its applications in formal reasoning about the semantics of the Arm instruction set.*
