@@ -61,6 +61,14 @@ a {
   }
 }
 
+details summary {
+  cursor: pointer;
+
+  & > * {
+    display: inline;
+  }
+}
+
 img {
   max-width: 100%;
 }
@@ -144,6 +152,9 @@ dd {
   margin: 0 auto;
 }
 
+/**
+ * Home page
+ */
 .leftbar {
   max-width: 240px;
   width: auto;
@@ -157,6 +168,37 @@ dd {
   padding-bottom: $spacing-unit;
 }
 
+/**
+ * News section
+ */
+.rightbar details {
+  & > p {
+    padding-left: 2ex;
+    margin-bottom: 1ex;
+  }
+
+  & > summary {
+    list-style-type: none;
+    padding-left: 2ex;
+    &::-webkit-details-marker {
+      display: none;
+    }
+    &::before {
+      content: '️+ ';
+      margin-left: -2ex;
+      font-family: Fira Code;
+      font-weight: 700;
+    }
+  }
+
+  &[open] > summary::before {
+    content: '- '
+  }
+}
+
+/**
+ * Media queries
+ */
 @include media-query($on-large) {
   .wrapper {
     width: auto;
