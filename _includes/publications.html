@@ -27,3 +27,41 @@
 </div>
 
 <div id="bibtex_display"></div>
+
+<style>
+.abstract-wrap, .bibtex-wrap {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.75s ease;
+}
+
+.abstract-collapse:checked ~ .abstract-wrap,
+.bibtex-collapse:checked ~ .bibtex-wrap {
+  max-height: 600px;
+  margin-bottom: 1em;
+  overflow: scroll;
+
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.abstract-wrap::-webkit-scrollbar, .bibtex-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.bibtexentry label {
+  display: inline;
+  margin-right: 1ex;
+  cursor: pointer;
+  list-style: none;
+  color: #267CB9;
+}
+
+.bibtexentry label:hover {
+  font-weight: bold;
+}
+
+.bibtexentry input:checked + label{
+  font-weight: bold;
+}
+</style>
