@@ -1,0 +1,7 @@
+<div style="position: relative; display: inline-block;">
+  <input type="checkbox" id="{{ include.id }}" class="tooltip-checkbox">
+    <label for="{{ include.id }}" class="tooltip-label">{{ include.text | markdownify | remove: '<p>' | remove: '</p>' }}</label>
+  <div class="tooltip-info">
+    {{ include.info | markdownify | remove: '<p>' | remove: '</p>' }}
+  </div>
+</div>

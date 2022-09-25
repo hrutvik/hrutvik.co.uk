@@ -14,6 +14,7 @@ author: Hrutvik Kanabar
 
 plugins:
  - jekyll-seo-tag
+ - jekyll-liquify
 
 
 # Exclude from processing.

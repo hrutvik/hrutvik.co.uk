@@ -4,7 +4,7 @@ title: About me
 accordion:
   - summary: |
       Aug - Nov 2022 --- **Internship at [Google](https://about.google/)**
-      [*[open source]*](https://github.com/google/syzkaller/commits?author=hrutvik)
+      {% include tooltip.html id="syzkaller" text=page.syzkaller_tooltip.text info=page.syzkaller_tooltip.info %}
     details: |
       *I will be working with [Marco Elver](https://www.marcoelver.com/) and [Aleksandr Nogikh](https://github.com/a-nogikh) on the Kernel Dynamic Tools team in Munich, improving [syzkaller](https://github.com/google/syzkaller) fuzzing for filesystems.*
   - summary: |
@@ -34,6 +34,12 @@ accordion:
     details: |
       *I submitted to the [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817) with other CakeML developers.*
       *This was accepted in Dec 2019 -- see [here](/research/#translation-from-higher-order-logic-to-stateful-cakeml) for an overview.*
+syzkaller_tooltip:
+  text: |
+    *[open source]*
+  info: |
+    - [syzkaller](https://github.com/google/syzkaller/commits?author=hrutvik)
+    - [LKML](https://lore.kernel.org/lkml/20221014084837.1787196-1-hrkanabar@gmail.com/t/)
 ---
 
 I am a fourth-year PhD student at the [University of Kent](https://www.kent.ac.uk/computing), supervised by [Olaf Chitil](https://www.kent.ac.uk/computing/people/3135/chitil-olaf) (planning/dissertation) and [Scott Owens](https://www.kent.ac.uk/computing/people/honorary-and-emeritus-staff) (at Facebook since late 2019).
