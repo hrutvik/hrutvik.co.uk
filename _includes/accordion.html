@@ -1,0 +1,8 @@
+{% for item in page.accordion %}
+  <details>
+    <summary>
+      {{ item.summary | markdownify | remove: '<p>' | remove: '</p>' }}
+    </summary>
+    {{ item.details | markdownify }}
+  </details>
+{% endfor %}
