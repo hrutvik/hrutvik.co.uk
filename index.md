@@ -46,6 +46,16 @@ I am a fourth-year PhD student at the [University of Kent](https://www.kent.ac.u
 
 ## News
 
+<!--
+<details markdown="block">
+  <summary>
+  Aug - Nov 2022 &mdash; <strong>Internship at <a href="https://about.google">Google</a></strong>
+  {% include tooltip.html id="syzkaller" text=page.syzkaller_tooltip.text info=page.syzkaller_tooltip.info %}
+  </summary>
+  *I will be working with [Marco Elver](https://www.marcoelver.com/) and [Aleksandr Nogikh](https://github.com/a-nogikh) on the Kernel Dynamic Tools team in Munich, improving [syzkaller](https://github.com/google/syzkaller) fuzzing for filesystems.*
+</details>
+-->
+
 {% include accordion.html %}
 
 ## Education
