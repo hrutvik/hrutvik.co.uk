@@ -1,3 +1,32 @@
+@inproceedings{PLDI23,
+  notes     = {To appear},
+  author    = {Hrutvik Kanabar and
+               Samuel Vivien and
+               Oskar Abrahamsson and
+               Magnus O. Myreen and
+               Michael Norrish and
+               Johannes Åman Pohjola and
+               Riccardo Zanetti},
+  title     = {{PureCake}: A Verified Compiler for a Lazy Functional Language},
+  booktitle = {Programming Language Design and Implementation ({PLDI})},
+  publisher = {{ACM}},
+  year      = {2023},
+  url       = {https://hrutvik.co.uk/assets/pdf/pldi23.pdf},
+  doi       = {10.1145/3591259},
+  abstract  = {We present PureCake, a mechanically-verified compiler for
+               PureLang, a lazy, purely functional programming language with
+               monadic effects. PureLang syntax is Haskell-like and
+               indentation-sensitive, and its constraint-based Hindley-Milner
+               type system guarantees safe execution. We derive sound equational
+               reasoning principles over its operational semantics, dramatically
+               simplifying some proofs. We prove end-to-end correctness for the
+               compilation of PureLang down to machine code—the first such
+               result for any lazy language—by targeting CakeML and composing
+               with its verified compiler. Multiple optimisation passes are
+               necessary to handle realistic lazy idioms effectively. We develop
+               PureCake entirely within the HOL4 interactive theorem prover.}
+}
+
 @inproceedings{ITP2022,
   author    = {Hrutvik Kanabar and
                Anthony C. J. Fox and
@@ -8,23 +37,26 @@
   series    = {LIPIcs},
   publisher = {Schloss Dagstuhl - Leibniz-Zentrum f{\"{u}}r Informatik},
   year      = {2022},
-  url       = {https://doi.org/10.4230/LIPIcs.ITP.2022.20},
+  url       = {https://drops.dagstuhl.de/opus/volltexte/2022/16729/pdf/LIPIcs-ITP-2022-20.pdf},
+  doi       = {10.4230/LIPIcs.ITP.2022.20},
   slides    = {https://easychair.org/smart-slide/slide/GCJ8},
   abstract  = {Machine-readable specifications for the Armv8 instruction set
-               architecture have become publicly available as part of Arm's release
-               processes, providing an official and unambiguous source of truth for
-               the semantics of Arm instructions. To date, compiler and machine code
-               verification efforts have made use of unofficial theorem proving
-               friendly specifications of Armv8, e.g. CakeML uses an L3-based
-               specification. The validity of these verification efforts hinges upon
-               their unofficial ISA specifications being valid with respect to the
-               official Arm specification.
+               architecture have become publicly available as part of Arm's
+               release processes, providing an official and unambiguous source
+               of truth for the semantics of Arm instructions. To date, compiler
+               and machine code verification efforts have made use of unofficial
+               theorem proving friendly specifications of Armv8, e.g. CakeML
+               uses an L3-based specification. The validity of these
+               verification efforts hinges upon their unofficial ISA
+               specifications being valid with respect to the official Arm
+               specification.
 
-               Leveraging the Sail language ecosystem, we bridge this validation gap by
-               formally verifying that an L3-based specification simulates the official
-               Arm specification using the HOL4 interactive theorem prover. We exercise
-               this simulation by proving a novel compiler correctness result for CakeML
-               with respect to Arm's official specification of the Armv8.6 A-class
+               Leveraging the Sail language ecosystem, we bridge this validation
+               gap by formally verifying that an L3-based specification
+               simulates the official Arm specification using the HOL4
+               interactive theorem prover. We exercise this simulation by
+               proving a novel compiler correctness result for CakeML with
+               respect to Arm's official specification of the Armv8.6 A-class
                instruction set.}
 }
 

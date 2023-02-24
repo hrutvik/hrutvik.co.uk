@@ -31,6 +31,8 @@ This allows both end-to-end verification of the compiler, and [bootstrapping](ht
 
 ## PureCake
 
+***This work has been [published](#publications).***
+
 ### Higher-level programming languages
 In recent years, the programming language community has seen an uptake of high-level programming languages which offer stronger static guarantees to the programmer.
 Languages such as [Rust](https://www.rust-lang.org/), [Hack](https://hacklang.org/), and [Go](https://golang.org/) have received strong support from industry (Mozilla, Facebook, and Google respectively).

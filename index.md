@@ -3,17 +3,21 @@ layout: home
 title: About me
 accordion:
   - summary: |
+      Nov 2022 --- **[Paper](/assets/pdf/pldi23.pdf) submission**
+    details: |
+      *I submitted to [Programming Language Design and Implementation Programming (PLDI)](https://pldi23.sigplan.org/details/pldi-2023-pldi/40/PureCake-A-Verified-Compiler-for-a-Lazy-Functional-Language) with other CakeML developers -- see [here](/research/#purecake) for an overview.*
+  - summary: |
       Aug - Nov 2022 --- **Internship at [Google](https://about.google/)**
       [*[open source]*](https://github.com/google/syzkaller/commits?author=hrutvik)
     details: |
-      *I will be working with [Marco Elver](https://www.marcoelver.com/) and [Aleksandr Nogikh](https://github.com/a-nogikh) on the Kernel Dynamic Tools team in Munich, improving [syzkaller](https://github.com/google/syzkaller) fuzzing for filesystems.*
+      *I worked with [Marco Elver](https://www.marcoelver.com/) and [Aleksandr Nogikh](https://github.com/a-nogikh) on the Kernel Dynamic Tools team in Munich, improving [syzkaller](https://github.com/google/syzkaller) fuzzing for filesystems.*
   - summary: |
       May - Jul 2022 --- **Internship at [Meta](https://about.fb.com/)**
       [*[open source]*](https://github.com/facebook/infer/commits?author=hrutvik)
     details: |
       *I worked with [Dulma Churchill](https://github.com/dulmarod) in the [Infer](https://fbinfer.com/) London team, improving Infer's Pulse taint analysis.*
   - summary: |
-      Feb 2022 --- **[Paper](https://doi.org/10.4230/LIPIcs.ITP.2022.20) submission**
+      Feb 2022 --- **[Paper](https://drops.dagstuhl.de/opus/volltexte/2022/16729/pdf/LIPIcs-ITP-2022-20.pdf) submission**
     details: |
       *I submitted to [Interactive Theorem Proving (ITP)](https://itpconference.github.io/ITP22/), building on my Arm internship -- see [here](/research/#verifying-arm-isa-models) for an overview.*
   - summary: |
