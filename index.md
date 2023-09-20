@@ -7,7 +7,7 @@ accordion:
     details: |
       *I have successfully defended my thesis, subject to minor corrections. My examiners were [Xavier Leroy](https://xavierleroy.org/) (external examiner/opponent) and [Stefan Marr](https://stefan-marr.de/).*
   - summary: |
-      Nov 2022 --- **[Paper](/assets/pdf/pldi23.pdf) submission**
+      Nov 2022 --- **[Paper](https://dl.acm.org/doi/pdf/10.1145/3591259) submission**
     details: |
       *I submitted to [Programming Language Design and Implementation Programming (PLDI)](https://pldi23.sigplan.org/details/pldi-2023-pldi/40/PureCake-A-Verified-Compiler-for-a-Lazy-Functional-Language) with other CakeML developers -- see [here](/research/#purecake) for an overview.*
   - summary: |
@@ -34,9 +34,9 @@ accordion:
     details: |
       *I worked with [Anthony Fox](https://acjf3.github.io/) in the security research group, investigating the [Sail](https://www.cl.cam.ac.uk/~pes20/sail/) language ecosystem and its applications in formal reasoning about the semantics of the Arm instruction set.*
   - summary: |
-      Jan 2020 --- **POPL 2020 [Student Research Competition](https://popl20.sigplan.org/track/POPL-2020-Student-Research-Competition)**
+      Jan 2020 --- **[Student Research Competition](https://popl20.sigplan.org/track/POPL-2020-Student-Research-Competition)**
     details: |
-      *I placed second. This involved three rounds: an [extended abstract](/assets/pdf/popl20-src/VerifiedEfficientLibrariesForCakeML.pdf), a [poster](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-poster.pdf), and a [presentation](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-presentation.pdf).*
+      *I placed second at Principles of Programming Languages (POPL) 2020. This involved three rounds: an [extended abstract](/assets/pdf/popl20-src/VerifiedEfficientLibrariesForCakeML.pdf), a [poster](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-poster.pdf), and a [presentation](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-presentation.pdf).*
   - summary: |
       Apr 2019 --- **[Paper](https://rdcu.be/cdUr7) submission**
     details: |

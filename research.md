@@ -29,7 +29,7 @@ This allows both end-to-end verification of the compiler, and [bootstrapping](ht
 {%- include publications.html -%}
 <br><br>
 
-## PureCake
+## [PureCake](https://cakeml.org/purecake/)
 
 ***This work has been [published](#publications).***
 
@@ -113,8 +113,6 @@ This links the two models formally and increases assurances in the two projects,
 <br><br>
 
 ## Semantic type soundness for CakeML
-
-***I gave a talk on this work in Dec 2020 - [contact me](mailto:hk324@kent.ac.uk) if you would like to see a recording.***
 
 As the CakeML project matures, my project aims to create practical techniques for writing useful, verified applications in CakeML.
 I am particularly interested in improving performance in imperative compiler benchmarks, without compromising the guarantees provided by the CakeML ecosystem -- currently, we suffer as we cannot straightforwardly use array accesses which are not bounds-checked.
