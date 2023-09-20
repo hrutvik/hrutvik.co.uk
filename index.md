@@ -3,6 +3,10 @@ layout: home
 title: About me
 accordion:
   - summary: |
+      Sep 2023 --- **Thesis defence (*viva voce*)**
+    details: |
+      *I have successfully defended my thesis, subject to minor corrections. My examiners were [Xavier Leroy](https://xavierleroy.org/) (external examiner/opponent) and [Stefan Marr](https://stefan-marr.de/).*
+  - summary: |
       Nov 2022 --- **[Paper](/assets/pdf/pldi23.pdf) submission**
     details: |
       *I submitted to [Programming Language Design and Implementation Programming (PLDI)](https://pldi23.sigplan.org/details/pldi-2023-pldi/40/PureCake-A-Verified-Compiler-for-a-Lazy-Functional-Language) with other CakeML developers -- see [here](/research/#purecake) for an overview.*
@@ -40,7 +44,7 @@ accordion:
       *This was accepted in Dec 2019 -- see [here](/research/#translation-from-higher-order-logic-to-stateful-cakeml) for an overview.*
 ---
 
-I am a fourth-year PhD student at the [University of Kent](https://www.kent.ac.uk/computing), supervised by [Olaf Chitil](https://www.kent.ac.uk/computing/people/3135/chitil-olaf) (planning/dissertation) and [Scott Owens](https://www.kent.ac.uk/computing/people/honorary-and-emeritus-staff) (at Facebook since late 2019).
+I recently finished my PhD at the [University of Kent](https://www.kent.ac.uk/computing), supervised by [Olaf Chitil](https://www.kent.ac.uk/computing/people/3135/chitil-olaf) (planning/dissertation) and [Scott Owens](https://www.kent.ac.uk/computing/people/honorary-and-emeritus-staff) (at Facebook since late 2019).
 
 ## News
 
