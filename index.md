@@ -3,6 +3,10 @@ layout: home
 title: About me
 accordion:
   - summary: |
+      Oct 2023 --- **[Paper](/assets/pdf/esop24.pdf) submission**
+    details: |
+      *I submitted to [European Symposium on Programming (ESOP)](https://etaps.org/2024/conferences/esop/) with other PureCake developers.*
+  - summary: |
       Sep 2023 --- **Thesis defence (*viva voce*)**
     details: |
       *I have successfully defended my thesis, subject to minor corrections. My examiners were [Xavier Leroy](https://xavierleroy.org/) (external examiner/opponent) and [Stefan Marr](https://stefan-marr.de/).*
