@@ -3,6 +3,14 @@ layout: home
 title: About me
 accordion:
   - summary: |
+      March 2024 --- **[Program committee](https://www.viam.science.tsu.ge/itp2024/organization) member**
+    details: |
+      *I am serving on the program committee for [Interactive Theorem Proving (ITP)](https://www.viam.science.tsu.ge/itp2024/).*
+  - summary: |
+      Dec 2023 --- **Started job at [Arm](https://www.arm.com/)**
+    details: |
+      *I am working with [Anthony Fox](https://acjf3.github.io/) and [Magnus Myreen](https://www.cse.chalmers.se/~myreen/) (on sabbatical from [Chalmers University of Technology](https://www.chalmers.se/en/)).*
+  - summary: |
       Oct 2023 --- **[Paper](/assets/pdf/esop24.pdf) submission**
     details: |
       *I submitted to [European Symposium on Programming (ESOP)](https://etaps.org/2024/conferences/esop/) with other PureCake developers.*
@@ -34,7 +42,7 @@ accordion:
     details: |
       *I worked with [Catherine Gasnier](https://github.com/CatherineGasnier) in the [Hack](https://hacklang.org/) London team, improving type-inference for Hack by generating constraints on method invocations.*
   - summary: |
-      Apr - Jul 2020 --- **Internship at [Arm Ltd](https://www.arm.com/)**
+      Apr - Jul 2020 --- **Internship at [Arm](https://www.arm.com/)**
     details: |
       *I worked with [Anthony Fox](https://acjf3.github.io/) in the security research group, investigating the [Sail](https://www.cl.cam.ac.uk/~pes20/sail/) language ecosystem and its applications in formal reasoning about the semantics of the Arm instruction set.*
   - summary: |
@@ -48,7 +56,7 @@ accordion:
       *This was accepted in Dec 2019 -- see [here](/research/#translation-from-higher-order-logic-to-stateful-cakeml) for an overview.*
 ---
 
-I recently finished my PhD at the [University of Kent](https://www.kent.ac.uk/computing), supervised by [Olaf Chitil](https://www.kent.ac.uk/computing/people/3135/chitil-olaf) (planning/dissertation) and [Scott Owens](https://www.kent.ac.uk/computing/people/honorary-and-emeritus-staff) (at Facebook since late 2019).
+I am a Senior Research Engineer at [Arm](https://www.arm.com/), based in the Cambridge offices.
 
 ## News
 
@@ -56,8 +64,11 @@ I recently finished my PhD at the [University of Kent](https://www.kent.ac.uk/co
 
 ## Education
 
+In 2023, I finished my PhD at the [University of Kent](https://www.kent.ac.uk/computing), supervised by [Olaf Chitil](https://www.kent.ac.uk/computing/people/3135/chitil-olaf) (planning/dissertation) and [Scott Owens](https://www.kent.ac.uk/computing/people/honorary-and-emeritus-staff) (at Facebook since late 2019).
+My thesis was titled *"Verified compilation of a purely functional language to a realistic machine semantics"* - you can find out more about my research [here](/research).
+
 I received my undergraduate degree at [University of Cambridge](https://www.cam.ac.uk/) (2015 - 2018).
-In my first year I read [Natural Sciences](https://www.undergraduate.study.cam.ac.uk/courses/natural-sciences), before switching to [Computer Science](https://www.cl.cam.ac.uk/) for my second and third years.
+I read [Natural Sciences](https://www.undergraduate.study.cam.ac.uk/courses/natural-sciences) in my first year, and [Computer Science](https://www.cl.cam.ac.uk/) in my second/third years.
 My Director of Studies during these last two years was [Tim Griffin](https://www.cl.cam.ac.uk/~tgg22/).
 
 You can also find a short CV [here](/assets/pdf/Hrutvik_Kanabar_CV.pdf).
