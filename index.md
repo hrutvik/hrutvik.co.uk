@@ -15,9 +15,9 @@ accordion:
     details: |
       *I submitted to [European Symposium on Programming (ESOP)](https://etaps.org/2024/conferences/esop/) with other PureCake developers.*
   - summary: |
-      Sep 2023 --- **Thesis defence (*viva voce*)**
+      Sep 2023 --- **[Thesis](/assets/pdf/Hrutvik_Kanabar_thesis.pdf) defence (*viva voce*)**
     details: |
-      *I have successfully defended my thesis, subject to minor corrections. My examiners were [Xavier Leroy](https://xavierleroy.org/) (external examiner/opponent) and [Stefan Marr](https://stefan-marr.de/).*
+      *I have successfully defended my thesis, subject to minor corrections. My external examiner/opponent was [Xavier Leroy](https://xavierleroy.org/).*
   - summary: |
       Nov 2022 --- **[Paper](https://dl.acm.org/doi/pdf/10.1145/3591259) submission**
     details: |
@@ -65,7 +65,7 @@ I am a Senior Research Engineer at [Arm](https://www.arm.com/), based in the Cam
 ## Education
 
 In 2023, I finished my PhD at the [University of Kent](https://www.kent.ac.uk/computing), supervised by [Olaf Chitil](https://www.kent.ac.uk/computing/people/3135/chitil-olaf) (planning/dissertation) and [Scott Owens](https://www.kent.ac.uk/computing/people/honorary-and-emeritus-staff) (at Facebook since late 2019).
-My thesis was titled *"Verified compilation of a purely functional language to a realistic machine semantics"* - you can find out more about my research [here](/research).
+My [thesis](/assets/pdf/Hrutvik_Kanabar_thesis.pdf) was titled *"Verified compilation of a purely functional language to a realistic machine semantics"* - you can find out more about my research [here](/research).
 
 I received my undergraduate degree at [University of Cambridge](https://www.cam.ac.uk/) (2015 - 2018).
 I read [Natural Sciences](https://www.undergraduate.study.cam.ac.uk/courses/natural-sciences) in my first year, and [Computer Science](https://www.cl.cam.ac.uk/) in my second/third years.

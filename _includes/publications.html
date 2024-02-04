@@ -7,15 +7,16 @@
   <span class="if notes" style="font-style: italic; font-weight: bold;">
     <span class="notes" ></span>.
   </span>
-  <span class="if journal">
+  <span class="if BIBTEXTYPEKEY==ARTICLE">
     <span class="journal" style="font-style: italic;"></span>,
     <span class="volume"></span>(<span class="number"></span>),
   </span>
-  <span class="if !journal">
+  <span class="if BIBTEXTYPEKEY==INPROCEEDINGS">
     In
     <span class="booktitle" style="font-style: italic;"></span>,
   </span>
-  <span class="year"></span>, <span class="publisher"></span>.<br>
+  <span class="if BIBTEXTYPEKEY==PHDTHESIS">PhD thesis.</span>
+  <span class="year"></span>, <span class="publisher"></span><span class="school"></span>.<br>
   <input type="checkbox" name="abstract-+BIBTEXKEY+" id="abstract-+BIBTEXKEY+" class="abstract-collapse bibtexVar" extra="BIBTEXKEY" style="display:none;">
     <label for="abstract-+BIBTEXKEY+" class="bibtexVar" extra="BIBTEXKEY">Abstract</label>
   <input type="checkbox" name="bibtex-+BIBTEXKEY+" id="bibtex-+BIBTEXKEY+" class="bibtex-collapse bibtexVar" extra="BIBTEXKEY" style="display:none;">

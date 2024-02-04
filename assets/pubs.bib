@@ -19,6 +19,53 @@
                mechanised in the HOL4 interactive theorem prover.}
 }
 
+@phdthesis{Thesis,
+  author    = {Hrutvik Kanabar},
+  title     = {Verified compilation of a purely functional language
+               to a realistic machine semantics},
+  school    = {University of Kent, UK},
+  year      = {2023},
+  url       = {https://hrutvik.co.uk/assets/pdf/Hrutvik_Kanabar_thesis.pdf},
+  doi       = {10.22024/UniKent/01.02.105396},
+  slides    = {https://hrutvik.co.uk/assets/pdf/viva_voce_slides.pdf},
+  abstract  = {Formal verification of a compiler offers the ultimate
+               understanding of the behaviour of compiled code: a mathematical
+               proof relates the semantics of each output program to that of its
+               corresponding input.  Users can rely on the same
+               formally-specified understanding of source-level behaviour as the
+               compiler, so any reasoning about source code applies equally to
+               the machine code which is actually executed.  Critically, these
+               guarantees demand faith only in a minimal trusted computing base
+               (TCB).  To date, only two general-purpose, end-to-end verified
+               compilers exist: CompCert and CakeML, which compile a C-like and
+               an ML-like language respectively.
+
+               In this dissertation, I advance the state of the art in
+               general-purpose, end-to-end compiler verification in two ways.
+               First, I present PureCake, the first such verified compiler for a
+               purely functional, Haskell-like language.  Second, I derive the
+               first compiler correctness theorem backed by a realistic machine
+               semantics, that is, an official specification for the Armv8
+               instruction set architecture.
+
+               Both advancements build on CakeML.  PureCake extends CakeML's
+               guarantees outwards, using it as an unmodified building block to
+               demonstrate that we can reuse verified compilers as we do
+               unverified ones.  The key difference is that reuse of a verified
+               compiler must consider not only its external implementation
+               interface, but also its proof interface: its top-level theorems
+               and TCB.  Conversely, a realistic machine semantics for Armv8
+               strengthens the root of CakeML's trust, reducing its TCB.  Now,
+               both CakeML and the hardware it targets share a common
+               understanding of Armv8 behaviour which is derived from the same
+               official sources.
+
+               Composing these two advancements fulfils the title of this
+               dissertation: PureCake has an end-to-end correctness theorem
+               which spans from a purely functional, Haskell-like language to a
+               realistic, official machine semantics.}
+}
+
 @article{PLDI23,
   author    = {Hrutvik Kanabar and
                Samuel Vivien and
