@@ -11,9 +11,10 @@ accordion:
     details: |
       *I am working with [Anthony Fox](https://acjf3.github.io/) and [Magnus Myreen](https://www.cse.chalmers.se/~myreen/) (on sabbatical from [Chalmers University of Technology](https://www.chalmers.se/en/)).*
   - summary: |
-      Oct 2023 --- **[Paper](/assets/pdf/esop24.pdf) submission**
+      Oct 2023 --- **[Paper](https://link.springer.com/content/pdf/10.1007/978-3-031-57267-8_11.pdf) submission**
     details: |
       *I submitted to [European Symposium on Programming (ESOP)](https://etaps.org/2024/conferences/esop/) with other PureCake developers.*
+      *This won a distinguished artifact award, and was nominated for an [ETAPS best paper award](https://etaps.org/awards/best-paper/).*
   - summary: |
       Sep 2023 --- **[Thesis](/assets/pdf/Hrutvik_Kanabar_thesis.pdf) defence (*viva voce*)**
     details: |
@@ -50,10 +51,9 @@ accordion:
     details: |
       *I placed second at Principles of Programming Languages (POPL) 2020. This involved three rounds: an [extended abstract](/assets/pdf/popl20-src/VerifiedEfficientLibrariesForCakeML.pdf), a [poster](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-poster.pdf), and a [presentation](/assets/pdf/popl20-src/ShowingACakeMLProgramIsSafe-presentation.pdf).*
   - summary: |
-      Apr 2019 --- **[Paper](https://rdcu.be/cdUr7) submission**
+      Apr 2019 --- **[Paper](https://link.springer.com/content/pdf/10.1007/s10817-020-09559-8.pdf) submission**
     details: |
-      *I submitted to the [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817) with other CakeML developers.*
-      *This was accepted in Dec 2019 -- see [here](/research/#translation-from-higher-order-logic-to-stateful-cakeml) for an overview.*
+      *I submitted to the [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817) with other CakeML developers -- see [here](/research/#translation-from-higher-order-logic-to-stateful-cakeml) for an overview.*
 ---
 
 I am a Senior Research Engineer at [Arm](https://www.arm.com/), based in the Cambridge offices.
