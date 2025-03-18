@@ -17,12 +17,12 @@ Contributions welcome!
 
 ## Preliminaries
 
-  - Join the `#hol` channel on the [CakeML Discord](https://discord.gg/a8UUs6Ce6m).
+  - Join the [HOL Zulip](https://hol.zulipchat.com/).
 
   - Learn how to interact with HOL4 using the [documentation](https://hol-theorem-prover.org/#doc).
     - For Emacs, the [short guide](https://hol-theorem-prover.org/HOL-interaction.pdf) or [complete documentation](https://hol-theorem-prover.org/hol-mode.html).
-    - For Vim, the [plugin documentation](https://github.com/HOL-Theorem-Prover/HOL/blob/master/tools/vim/README.md).
-      At first, you should use the [`vimhol.sh`](https://github.com/HOL-Theorem-Prover/HOL/blob/master/tools/vim/README.md#vimholsh-script) script to run side-by-side Vim and HOL4 using `tmux`.
+    - For Vim, the [plugin documentation](https://github.com/HOL-Theorem-Prover/HOL/blob/master/tools/editor-modes/vim/README.md).
+      At first, you should use the [`vimhol.sh`](https://github.com/HOL-Theorem-Prover/HOL/blob/master/tools/editor-modes/vim/README.md#vimholsh-script) script to run side-by-side Vim and HOL4 using `tmux`.
 
   - Add the following to your `.hol-config.sml` (in your home directory):
     ```
@@ -137,9 +137,6 @@ These are used when rewriting: they modify the rewrite behaviour of the theorem 
 : Do not use the supplied theorem/conversion when rewriting.
   This allows temporary exclusion of theorems/conversions from the stateful simpset.
 
-<code>Simp{L,R}HS <i>theorem</i></code>
-: Uses the supplied theorem to simplify on the left-/right-hand side of equalities.
-
 <code>Req{0,D} <i>theorem</i></code>
 : Requires the supplied theorem to be used a number of times, by checking the number of subterms matching the LHS of the rewrite *after* simplification.
   `Req0` requires no matching subterms after simplification, `ReqD` requires the number to have strictly decreased - otherwise, an exception is thrown.
@@ -147,6 +144,10 @@ These are used when rewriting: they modify the rewrite behaviour of the theorem 
 
 <br>
 Also commonly used when rewriting are:
+
+<code>Simp{L,R}HS</code>
+: Passed as an argument to a simplifier (i.e. in the list of rewrites).
+  Simplifies on the left-/right-hand side of equalities.
 
 <code>GSYM <i>theorem</i></code>
 : Flips equalities in the conclusion of the theorem.
@@ -359,17 +360,23 @@ In many cases, we may want to state exactly how the goal should be taken apart (
 `disj{1,2}_tac`
 : Reduces a goal of the form `p \/ q` into `p` or `q` respectively.
 
+`sym_tac`
+: Converts a goal of the form `x = y` to `y = x`.
+
 `gen_tac`
 : Removes a top-level `∀`-quantified variable.
 
-`AP_TERM_TAC`
-: Reduces a goal of the form `f x = f y` to `x = y`.
-
-`AP_THM_TAC`
-: Reduces a goal of the form `f x = g x` to `f = g`.
-
-`MK_COMB_TAC`
-: Reduces a goal of the form `f x = g y` to two subgoals, `f = g` and `x = y`.
+<code>cong_tac <i>int_opt</i></code>
+: Attacks equalities. For example, reduces
+  `f x = f y` to `x = y`,
+  `f x = g x` to `f = g`, and
+  `(λa. f a + 1) = g` to `f x + 1 = g x`.
+  Can also handle universal quantifiers and set comprehensions, and *congruence theorems* for particular constants.
+  For example,
+  `MAP f l = MAP g l`
+  is reduced to
+  `MEM x l ⊢ f x = g x`.
+  The <code><i>int_opt</i></code> is an optional limit on the number of repeated applications of `cong_tac`.
 
 `iff_tac`<br>`eq_tac`
 : Reduces a goal of the form `P <=> Q` to two subgoals, `P ==> Q` and `Q ==> P`.
@@ -479,11 +486,11 @@ In some cases, it is useful to generalise a goal in order to use a suitable indu
 : A variant of `drule` which attempts to match all the conjuncts `P1, ..., Pn`.
   This has a `rev_drule_all` variant.
 
-<code>drule_then <i>theorem thm_tactic</i></code>
+<code>drule_then <i>thm_tactic theorem</i></code>
 : A variant of `drule` which processes the resulting instantiated theorem using a theorem-tactic, rather than adding it as an implication to the goal.
   This has a `rev_drule_then` variant.
 
-<code>dxrule <i>theorem</i></code> <br> <code>dxrule_all <i>theorem</i></code> <br> <code>dxrule_then <i>theorem thm_tactic</i></code>
+<code>dxrule <i>theorem</i></code> <br> <code>dxrule_all <i>theorem</i></code> <br> <code>dxrule_then <i>thm_tactic theorem</i></code>
 : Variants of the above which remove the matching assumption(s).
   They also have `rev_*` variants.
 
@@ -498,7 +505,7 @@ In some cases, it is useful to generalise a goal in order to use a suitable indu
 <code>qspec_then &grave;<i>tm&grave; thm_tactic thm</i></code>
 : Instantiates the supplied (`∀`-quantified) theorem with the given term, and applies the theorem-tactic to the result.
 
-<code>qspecl_then [&grave;<i>tm&grave;s] thm_tactic thm</i></code>
+<code>qspecl_then [&grave;<i>tm</i>&grave;s] <i>thm_tactic thm</i></code>
 : Like `qspec_then`, but instantiates multiple `∀`-quantified variables.
 
 <code>imp_res_tac <i>theorem</i></code>
