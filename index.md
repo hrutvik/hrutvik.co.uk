@@ -3,6 +3,10 @@ layout: home
 title: About me
 accordion:
   - summary: |
+      Apr 2024 --- **[Paper](https://link.springer.com/content/pdf/10.1007/s10817-025-09719-8.pdf) submission**
+    details: |
+      *I submitted to the [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817) with other CakeML developers.*
+  - summary: |
       March 2024 --- **[Program committee](https://www.viam.science.tsu.ge/itp2024/organization) member**
     details: |
       *I am serving on the program committee for [Interactive Theorem Proving (ITP)](https://www.viam.science.tsu.ge/itp2024/).*
