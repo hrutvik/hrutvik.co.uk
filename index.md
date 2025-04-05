@@ -3,15 +3,25 @@ layout: home
 title: About me
 accordion:
   - summary: |
+      March 2025 --- **[Program committee](https://icetcs.github.io/frocos-itp-tableaux25/) member**
+    details: |
+      *I will serve on the program committee for [Interactive Theorem Proving (ITP)](https://icetcs.github.io/frocos-itp-tableaux25/).*
+  - summary: |
+      Jun 2024 --- **[HOL4 users' workshop](https://community.arm.com/arm-research/b/articles/posts/workshop-for-hol4-users)**
+      [*[proceedings]*](https://community.arm.com/cfs-file/__key/communityserver-blogs-components-weblogfiles/00-00-00-37-98/hol4_2D00_workshop.pdf)
+    details: |
+      *I organised a workshop for HOL4 users, hosted at Arm.*
+  - summary: |
       Apr 2024 --- **[Paper](https://link.springer.com/content/pdf/10.1007/s10817-025-09719-8.pdf) submission**
     details: |
       *I submitted to the [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817) with other CakeML developers.*
   - summary: |
       March 2024 --- **[Program committee](https://www.viam.science.tsu.ge/itp2024/organization) member**
     details: |
-      *I am serving on the program committee for [Interactive Theorem Proving (ITP)](https://www.viam.science.tsu.ge/itp2024/).*
+      *I served on the program committee for [Interactive Theorem Proving (ITP)](https://www.viam.science.tsu.ge/itp2024/).*
   - summary: |
       Dec 2023 --- **Started job at [Arm](https://www.arm.com/)**
+      [*[open source]*](https://github.com/herd/herdtools7/commits?author=hrutvik)
     details: |
       *I am working with [Anthony Fox](https://acjf3.github.io/) and [Magnus Myreen](https://www.cse.chalmers.se/~myreen/) (on sabbatical from [Chalmers University of Technology](https://www.chalmers.se/en/)).*
   - summary: |
@@ -22,7 +32,7 @@ accordion:
   - summary: |
       Sep 2023 --- **[Thesis](/assets/pdf/Hrutvik_Kanabar_thesis.pdf) defence (*viva voce*)**
     details: |
-      *I have successfully defended my thesis, subject to minor corrections. My external examiner/opponent was [Xavier Leroy](https://xavierleroy.org/).*
+      *I successfully defended my thesis, subject to minor corrections. My external examiner/opponent was [Xavier Leroy](https://xavierleroy.org/).*
   - summary: |
       Nov 2022 --- **[Paper](https://dl.acm.org/doi/pdf/10.1145/3591259) submission**
     details: |
@@ -60,7 +70,9 @@ accordion:
       *I submitted to the [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817) with other CakeML developers -- see [here](/research/#translation-from-higher-order-logic-to-stateful-cakeml) for an overview.*
 ---
 
-I am a Senior Research Engineer at [Arm](https://www.arm.com/), based in the Cambridge offices.
+I am a Staff Architecture Formal Engineer at [Arm](https://www.arm.com/), based in the Cambridge offices.
+I am a member of the Architecture Formal team, led by [Jade Alglave](http://www0.cs.ucl.ac.uk/staff/j.alglave/).
+
 
 ## News
 
