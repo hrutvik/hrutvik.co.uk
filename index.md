@@ -5,7 +5,7 @@ accordion:
   - summary: |
       March 2025 --- **[Program committee](https://icetcs.github.io/frocos-itp-tableaux25/) member**
     details: |
-      *I will serve on the program committee for [Interactive Theorem Proving (ITP)](https://icetcs.github.io/frocos-itp-tableaux25/).*
+      *I will serve on the program committee for [Interactive Theorem Proving (ITP)](https://icetcs.github.io/frocos-itp-tableaux25/itp/).*
   - summary: |
       Jun 2024 --- **[HOL4 users' workshop](https://community.arm.com/arm-research/b/articles/posts/workshop-for-hol4-users)**
       [*[proceedings]*](https://community.arm.com/cfs-file/__key/communityserver-blogs-components-weblogfiles/00-00-00-37-98/hol4_2D00_workshop.pdf)
