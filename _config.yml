@@ -7,7 +7,6 @@ dblp: 275/3314
 header_pages:
 - index.md
 - research.md
-- teaching.md
 
 # SEO
 url: "https://hrutvik.co.uk" # the base hostname & protocol for your site, e.g. http://example.com
