@@ -3,32 +3,56 @@ layout: home
 title: About me
 accordion:
   - summary: |
+      Apr 2026 --- **[IEEE Laureate Forum and Honors Ceremony](https://corporate-awards.ieee.org/event/laureate-forum-honors-ceremony-gala/)**
+    details: |
+      *I attended as an [early-career professional](https://corporate-awards.ieee.org/wp-content/uploads/2026-Early-Career-Professionals.pdf), and presented the [IEEE/RSE James Clerk Maxwell Medal](https://corporate-awards.ieee.org/recipient/paul-b-corkum/) on behalf of Arm.*
+  - summary: |
+      Jul 2025 --- **Arm's Global Engineering Conference (GEC)**
+    details: |
+      *I presented at GEC on the completion of [ASL1.0](https://support.arm.com/architectures/architecture-specification-language).*
+  - summary: |
       Jun 2025 --- **[HOL4 users' workshop](https://community.arm.com/arm-research/b/articles/posts/hol4-users-workshop-2025)**
       [*[proceedings]*](https://community.arm.com/cfs-file/__key/communityserver-blogs-components-weblogfiles/00-00-00-37-98/5226.hol4_2D00_workshop.pdf)
     details: |
       *I organised a second workshop for HOL4 users, hosted at Arm.*
   - summary: |
-      March 2025 --- **[Program committee](https://icetcs.github.io/frocos-itp-tableaux25/) member**
+      Jun 2025 --- **ATGECCC early careers conference**
     details: |
-      *I served on the program committee for [Interactive Theorem Proving (ITP)](https://icetcs.github.io/frocos-itp-tableaux25/itp/).*
+      *I organised a second conference for early careers colleagues in my department at Arm.*
+  - summary: |
+      Mar 2025 --- **[Programme committee](https://icetcs.github.io/frocos-itp-tableaux25/) member**
+    details: |
+      *I served on the programme committee for [Interactive Theorem Proving (ITP)](https://icetcs.github.io/frocos-itp-tableaux25/itp/).*
+  - summary: |
+      Oct 2024 --- **Women in computing/engineering outreach event**
+    details: |
+      *I helped organise an outreach event for [Women@CL](https://www.cl.cam.ac.uk/women/) and [CUWES](https://cuwes.soc.srcf.net/) at Arm.*
+  - summary: |
+      Oct 2024 --- **[Paper](/assets/pdf/csf25.pdf) submission**
+    details: |
+      *I submitted to [Computer Security Foundations (CSF)](https://csf2025.ieee-security.org/) with [TYPDSEC](https://gtr.ukri.org/projects?ref=EP%2FY003535%2F1) project members.*
   - summary: |
       Jun 2024 --- **[HOL4 users' workshop](https://community.arm.com/arm-research/b/articles/posts/workshop-for-hol4-users)**
       [*[proceedings]*](https://community.arm.com/cfs-file/__key/communityserver-blogs-components-weblogfiles/00-00-00-37-98/hol4_2D00_workshop.pdf)
     details: |
       *I organised a workshop for HOL4 users, hosted at Arm.*
   - summary: |
+      Jun 2024 --- **ATGECCC early careers conference**
+    details: |
+      *I organised a conference for early careers colleagues in my department at Arm.*
+  - summary: |
       Apr 2024 --- **[Paper](https://link.springer.com/content/pdf/10.1007/s10817-025-09719-8.pdf) submission**
     details: |
       *I submitted to the [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817) with other CakeML developers.*
   - summary: |
-      March 2024 --- **[Program committee](https://www.viam.science.tsu.ge/itp2024/organization) member**
+      March 2024 --- **[Programme committee](https://www.viam.science.tsu.ge/itp2024/organization) member**
     details: |
-      *I served on the program committee for [Interactive Theorem Proving (ITP)](https://www.viam.science.tsu.ge/itp2024/).*
+      *I served on the programme committee for [Interactive Theorem Proving (ITP)](https://www.viam.science.tsu.ge/itp2024/).*
   - summary: |
       Dec 2023 --- **Started job at [Arm](https://www.arm.com/)**
       [*[open source]*](https://github.com/herd/herdtools7/commits?author=hrutvik)
     details: |
-      *I am working with [Anthony Fox](https://acjf3.github.io/) and [Magnus Myreen](https://www.cse.chalmers.se/~myreen/) (on sabbatical from [Chalmers University of Technology](https://www.chalmers.se/en/)).*
+      *I initially worked with [Magnus Myreen](https://www.cse.chalmers.se/~myreen/) (on sabbatical from [Chalmers University of Technology](https://www.chalmers.se/en/)).*
   - summary: |
       Oct 2023 --- **[Paper](https://link.springer.com/content/pdf/10.1007/978-3-031-57267-8_11.pdf) submission**
     details: |
@@ -75,9 +99,15 @@ accordion:
       *I submitted to the [Journal of Automated Reasoning (JAR)](https://link.springer.com/journal/10817) with other CakeML developers -- see [here](/research/#translation-from-higher-order-logic-to-stateful-cakeml) for an overview.*
 ---
 
-I am a Staff Architecture Formal Engineer at [Arm](https://www.arm.com/), based in the Cambridge offices.
+I am a Principal Architecture Formal Engineer at [Arm](https://www.arm.com/), based in the Cambridge offices.
 I am a member of the Architecture Formal team, led by [Jade Alglave](http://www0.cs.ucl.ac.uk/staff/j.alglave/).
 
+My responsibilities include:
+
+- Leading the [Architecture Specification Language (ASL)](https://support.arm.com/architectures/architecture-specification-language) formal definition and tooling ecosystem.
+  ASL is used to specify behaviour of the Arm ISA.
+- Co-leading the *Architecting the Architecture* programme.
+  This ensures end-to-end rigour and reliability for the input formats, tooling, and output formats used to specify the Arm architecture.
 
 ## News
 

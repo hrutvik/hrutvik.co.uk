@@ -30,9 +30,9 @@ permalink: /research/
 
 ## Community
 
-- I created a **[HOL4 tactic cheatsheet](https://hol-theorem-prover.org/cheatsheet.html)**, now maintained in the [HOL4 GitHub repository](https://github.com/HOL-Theorem-Prover/HOL/blob/develop/Manual/Cheatsheet/cheatsheet.md).
 - I organised **HOL4 users' workshops** in [2024](https://community.arm.com/arm-research/b/articles/posts/workshop-for-hol4-users) and [2025](https://community.arm.com/arm-research/b/articles/posts/hol4-users-workshop-2025), hosted at Arm
-- I served on the **program committee for ITP** in [2024](https://www.viam.science.tsu.ge/itp2024/organization) and [2025](https://icetcs.github.io/frocos-itp-tableaux25/itp/)
+- I served on the **programme committee for ITP** in [2024](https://www.viam.science.tsu.ge/itp2024/organization) and [2025](https://icetcs.github.io/frocos-itp-tableaux25/itp/)
+- I created a **[HOL4 tactic cheatsheet](https://hol-theorem-prover.org/cheatsheet.html)**, now maintained in the [HOL4 GitHub repository](https://github.com/HOL-Theorem-Prover/HOL/blob/develop/Manual/Cheatsheet/cheatsheet.md).
 - I **subreviewed for [JFP](https://www.cambridge.org/core/journals/journal-of-functional-programming)** in 2021
 - I served on the **arifact evaluation committee for [ICFP](https://icfp21.sigplan.org/)** in 2021
 - I was a **student volunteer for [POPL](https://conf.researchr.org/home/popl-2020)** in 2020
