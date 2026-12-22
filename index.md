@@ -109,6 +109,8 @@ My responsibilities include:
 - Co-leading the *Architecting the Architecture* programme.
   This ensures end-to-end rigour and reliability for the input formats, tooling, and output formats used to specify the Arm architecture.
 
+You can also find a short CV [here](/assets/pdf/Hrutvik_Kanabar_CV.pdf).
+
 ## News
 
 {% include accordion.html %}
@@ -121,5 +123,3 @@ My [thesis](/assets/pdf/Hrutvik_Kanabar_thesis.pdf) was titled *"Verified compil
 I received my undergraduate degree at [University of Cambridge](https://www.cam.ac.uk/) (2015 - 2018).
 I read [Natural Sciences](https://www.undergraduate.study.cam.ac.uk/courses/natural-sciences) in my first year, and [Computer Science](https://www.cl.cam.ac.uk/) in my second/third years.
 My Director of Studies during these last two years was [Tim Griffin](https://www.cl.cam.ac.uk/~tgg22/).
-
-You can also find a short CV [here](/assets/pdf/Hrutvik_Kanabar_CV.pdf).
